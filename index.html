@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="shared/fold.js"></script>
+<script src="shared/stage.js"></script>
+<script>/* coming back from a case study: hold its ground colour from the first paint until the screen folds into the card */
+(function(){var P=window.PS;if(!P)return;var r=P.peek('ps-return');
+var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+if(!r||!(r.toWork||(nv&&nv.type==='back_forward'))){window.PSTOP=true;return;}
+var o=document.createElement('div');o.id='ps-hold';o.setAttribute('aria-hidden','true');
+o.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:'+(r.id==='ev'?'#0D1714':'#2A2A2A');
+window.PSQ=true;document.documentElement.appendChild(o);setTimeout(function(){o.remove();},6000);})();</script>
+<script>/* every load starts at the top, unless this is the way back from a case study. The record of a case study is used up on return, so a refresh never finds one */
+try{history.scrollRestoration='manual';}catch(e){}
+if(window.PSTOP&&location.hash==='#work'){window.PSWORK=true;window.PSTOP=false;try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+if(window.PSTOP)(function(){var on=true,t0=0,off=function(){on=false;};
+['wheel','touchstart','pointerdown','keydown'].forEach(function(k){addEventListener(k,off,{once:true,passive:true,capture:true});});
+(function top(){if(!on)return;if(scrollY)scrollTo({top:0,behavior:'instant'});if(document.readyState==='complete'&&!t0)t0=Date.now();if(!t0||Date.now()-t0<500)requestAnimationFrame(top);})();})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranay Saksena · Product Designer</title>
+<!-- details -->
+<link rel="canonical" href="https://pranaysaksena.github.io/">
+<meta name="description" content="Portfolio of Pranay Saksena, a product designer in Mumbai.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Pranay Saksena"><meta property="og:url" content="https://pranaysaksena.github.io/">
+<meta property="og:title" content="Pranay Saksena · Product Designer"><meta property="og:description" content="Portfolio of Pranay Saksena, a product designer in Mumbai.">
+<meta property="og:image" content="https://pranaysaksena.github.io/previews/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icon-180.png">
+<script>/* visitor counter (GoatCounter, no cookies): only on the real site */if(location.hostname==='pranaysaksena.github.io'){var gc=document.createElement('script');gc.async=true;gc.src='https://gc.zgo.at/count.js';gc.dataset.goatcounter='https://pranaysaksena.goatcounter.com/count';document.head.appendChild(gc);}</script>
+<!-- /details -->
+<link rel="stylesheet" href="shared/site.css">
+<style>
+.hd h2,.pc h3,.pc .nm2,.pc .hon,.rec figcaption span{text-wrap:balance}
+.rec .more p{text-wrap:pretty}
+.first{position:relative;height:100svh;min-height:560px;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.go a:focus-visible{outline:2px solid var(--water);outline-offset:3px}
+.who{position:absolute;z-index:2;left:var(--edge);bottom:clamp(64px,13vh,128px);max-width:calc(100% - var(--edge) - 22px)}
+.who h1{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:340;font-size:clamp(50px,7vw,112px);line-height:.98;letter-spacing:-.02em;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0}
+.who h1 em{font-style:italic;font-weight:300;color:var(--water);font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
+@media (min-width:480px){.who h1{white-space:nowrap}}
+.wave{display:inline-block;transform-origin:70% 80%}
+.js .first.ready .wave{animation:hello 2.4s var(--ease) 2s 1 both}
+@keyframes hello{0%,100%{transform:rotate(0)}12%{transform:rotate(-9deg)}26%{transform:rotate(7deg)}40%{transform:rotate(-5deg)}54%{transform:rotate(3deg)}68%{transform:rotate(0)}}
+.who .role{margin-top:clamp(16px,2.4vh,24px);font-size:clamp(18px,1.6vw,23px);line-height:1.45}
+.who .role b{font-weight:500}
+.who .role span{color:var(--grey)}
+.who .role .hey{color:var(--ink)}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,3.6vh,34px)}
+.go a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-size:16px;font-weight:500;text-decoration:none;transition:transform .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease)}
+.go a svg{width:17px;height:17px;transition:transform .35s var(--ease)}
+.go .p{background:var(--ink);color:var(--ground)}
+@media (hover:hover){.go .p:hover{background:var(--water);transform:translateY(-2px)}}
+@media (hover:hover){.go .p:hover svg{transform:translateY(3px)}}
+.go .s{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(30,36,34,.3);background:rgba(233,230,223,.6)}
+@media (hover:hover){.go .s:hover{box-shadow:inset 0 0 0 1px var(--ink);transform:translateY(-2px)}}
+@media (hover:hover){.go .s:hover svg{transform:translateX(3px)}}
+.js .pause{opacity:0;transition:opacity 1.6s var(--ease) var(--d)}
+.js .first.ready .pause{opacity:1}
+.dr::after{content:"✎";font-family:"General Sans",sans-serif;font-size:.5em;color:var(--water);vertical-align:super;margin-left:.2em}
+@media (max-width:640px){.who{bottom:44px}}
+@media (max-width:380px){.go{gap:8px}.go a{padding:0 17px}}
+</style>
+<link rel="stylesheet" href="shared/footer.css">
+</head>
+<body>
+<section class="first" id="first">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <header class="top" id="bar">
+    <a class="nm" href="#" onclick="return false" aria-label="Pranay Saksena, home"><i></i><b>Pranay<span> Saksena</span></b></a>
+    <nav aria-label="Main"><a href="#" data-top aria-current="page">Home</a><a href="#work" data-jump="work">Work</a><a href="about/index.html">About</a><a class="cv" href="resume/Pranay_Saksena_Resume.pdf" download="Pranay_Saksena_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Résumé</a></nav>
+  </header>
+  <div class="who">
+    <h1 class="pause" style="--d:1.2s"><span class="wave">Hi,</span> I'm <em>Pranay.</em></h1>
+    <p class="role pause" style="--d:1.8s"><b>Product Designer</b> <span>in Mumbai.</span><br><span class="hey">Come on in, the water's fine.</span></p>
+    <div class="go pause" style="--d:2.6s">
+      <a class="p" href="#work" data-jump="work">See my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="s" href="about/index.html">About me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ the work: four projects, each with one small gesture ============ -->
+<style>
+.work{padding:clamp(96px,16vh,168px) var(--gut) clamp(96px,14vh,140px)}
+.work .hd{max-width:1120px;margin:0 auto clamp(36px,6vh,56px)}
+.k{font-size:16px;line-height:1.4;font-weight:500;color:var(--water);letter-spacing:.01em}
+.work h2{margin:10px 0 0;font-family:"Fraunces",Georgia,serif;font-weight:340;font-size:clamp(36px,4.2vw,60px);line-height:1.04;letter-spacing:-.015em;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0}
+.grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.pc{--a:var(--ink);-webkit-tap-highlight-color:transparent;position:relative;display:flex;flex-direction:column;border-radius:24px;background:#F6F4F0;box-shadow:inset 0 0 0 1px rgba(30,36,34,.1);text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .5s var(--ease)}
+a.pc{cursor:pointer}
+a.pc:focus-visible{transform:translateY(-6px);background:#F6F4F0;box-shadow:inset 0 0 0 1px rgba(30,36,34,.22),0 26px 50px -30px rgba(30,36,34,.45)}
+@media (hover:hover){a.pc:hover{transform:translateY(-6px);background:#F6F4F0;box-shadow:inset 0 0 0 1px rgba(30,36,34,.22),0 26px 50px -30px rgba(30,36,34,.45)}}
+a.pc:focus-visible{outline:2px solid var(--water);outline-offset:4px}
+.pc .frag{position:relative;aspect-ratio:16/10;max-height:var(--artmax,none);border-bottom:1px solid rgba(30,36,34,.08)}
+.pc .frag svg{overflow:visible}
+.pc.rest,.pc.rest *{transition:none!important}
+.pc .frag svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pc .txt{padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;flex:1}
+.pc .nm2{font-size:15px;font-weight:500;color:var(--a)}
+.pc h3{margin:10px 0 0;font-family:"Fraunces",Georgia,serif;font-weight:360;font-size:clamp(25px,2.2vw,32px);line-height:1.15;letter-spacing:-.01em;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0;max-width:24ch}
+.pc .hon{margin-top:12px;font-size:14px;color:var(--grey)}
+.pc .foot2{margin-top:auto;padding-top:26px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pc .open{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--ground);font-size:15px;font-weight:500;transition:background .4s var(--ease),gap .4s var(--ease)}
+.pc .open svg{width:16px;height:16px}
+a.pc:focus-visible .open{background:var(--a);gap:14px}
+@media (hover:hover){a.pc:hover .open{background:var(--a);gap:14px}}
+.pc .soon{font-size:14px;color:var(--grey);display:inline-flex;align-items:center;gap:8px}
+.pc .soon i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--grey)}
+
+
+/* ---- the bridge: from a card on Home to the case study's cover ---- */
+.bridge{position:fixed;z-index:100;overflow:hidden;pointer-events:none;background:#F6F4F0;border-radius:24px}
+.bridge .frag{position:absolute;aspect-ratio:auto;border:0}
+.bridge .frag svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bridge .flood{position:absolute;inset:0;background:#057E68;clip-path:circle(0 at 50% 50%)}
+.bridge .cable{fill:none;stroke:#057E68;stroke-width:2;stroke-linecap:round}
+/* ---- gestures: each plays once on arrival, and again only when asked (shared/stage.js) ---- */
+.frag .ln{fill:none;stroke:rgba(30,36,34,.28);stroke-width:1;vector-effect:non-scaling-stroke}
+.frag .ac{fill:none;stroke:var(--a);stroke-width:1.5;vector-effect:non-scaling-stroke}
+/* EV: a car rolls in; the charger stops failing */
+.ev .car{transform:translateX(-210px);opacity:0}
+.ev .bulb{fill:#D9705C}
+.ev .halo{fill:#D9705C;opacity:.18}
+.ev.ps-live .bulb,.ev.ps-live .halo{animation:fail 1.8s steps(1) 1}
+@keyframes fail{0%,100%{opacity:1}9%{opacity:.25}12%{opacity:1}55%{opacity:.3}58%{opacity:1}}
+.ev.play .car{transform:none;opacity:1;transition:transform 1.8s cubic-bezier(.2,.75,.25,1) .2s,opacity .6s ease .2s}
+.ev.play .bulb,.ev.play .halo{fill:var(--a);transition:fill .6s ease 1.9s}
+.ev.play .halo{opacity:.2;transition:fill .6s ease 1.9s}
+/* Braille Beads: pins rise on the front bead */
+.bb .pin{fill:#F6F4F0;stroke:var(--a);stroke-width:1.2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;transform:scale(.55)}
+.bb.play .pin.up{fill:var(--a);transform:scale(1);transition:transform .5s cubic-bezier(.3,1.6,.5,1) var(--d),fill .3s ease var(--d)}
+/* Sahayatri: the path climbs, a pin settles at the top */
+.sah .path{stroke-dasharray:3 6;stroke-dashoffset:0}
+.sah .mask{stroke:#F6F4F0;stroke-width:6;fill:none;stroke-dasharray:var(--L) var(--L);stroke-dashoffset:0;vector-effect:none}
+.sah.play .mask{stroke-dashoffset:calc(var(--L) * -1);transition:stroke-dashoffset 2s cubic-bezier(.45,.05,.35,1) .2s}
+.sah .flag{opacity:0;transform:translateY(-14px)}
+.sah.play .flag{opacity:1;transform:none;transition:transform .6s cubic-bezier(.3,1.5,.5,1) 2.1s,opacity .3s ease 2.1s}
+/* Ad Experience: the ad tile drops into its slot */
+.adx .drop{transform:translateY(-90px);opacity:0}
+.adx.play .drop{transform:none;opacity:1;transition:transform .9s cubic-bezier(.3,1.35,.5,1) .3s,opacity .3s ease .3s}
+.adx .slot{stroke-dasharray:4 5}
+.adx.play .slot{opacity:0;transition:opacity .3s ease 1s}
+@media (prefers-reduced-motion:reduce){.ev .car,.adx .drop,.sah .flag{transform:none;opacity:1}.sah .mask{display:none}.bb .pin.up{fill:var(--a);transform:none}.ev .bulb,.ev .halo{animation:none;fill:var(--a)}}
+</style>
+<section class="work" id="work">
+  <div class="hd"><div class="k">Work</div><h2>A few things I've worked on.</h2></div>
+  <div class="grid">
+
+    <a class="pc ev" style="--a:#057E68" href="work/ev-charging/index.html" data-bridge="ev" aria-label="Reimagining Tomorrow's EV Charging: open the case study">
+      <div class="frag"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path class="ln" style="stroke:rgba(30,36,34,.14)" d="M-600 136 C-450 108 -270 118 -180 146 S-50 168 0 150 C50 132 90 120 130 128 S200 150 240 138 S330 112 400 132 C470 152 560 152 640 134 S860 112 1000 134"/>
+        <path class="ln" style="stroke:rgba(30,36,34,.1)" d="M-600 158 C-480 140 -330 152 -230 172 S-70 182 0 166 C70 150 120 146 170 154 S280 168 400 150 C520 132 620 138 720 152 S900 168 1000 156"/>
+        <path class="ln" d="M-600 196 H1000"/>
+        <path class="ln" style="stroke:rgba(30,36,34,.2)" d="M-616 214 H-590 M-572 214 H-546 M-528 214 H-502 M-484 214 H-458 M-440 214 H-414 M-396 214 H-370 M-352 214 H-326 M-308 214 H-282 M-264 214 H-238 M-220 214 H-194 M-176 214 H-150 M-132 214 H-106 M-88 214 H-62 M-44 214 H-18 M0 214 H26 M44 214 H70 M88 214 H114 M132 214 H158 M176 214 H202 M220 214 H246 M264 214 H290 M308 214 H334 M352 214 H378 M396 214 H422 M440 214 H466 M484 214 H510 M528 214 H554 M572 214 H598 M616 214 H642 M660 214 H686 M704 214 H730 M748 214 H774 M792 214 H818 M836 214 H862 M880 214 H906 M924 214 H950 M968 214 H994"/>
+        <g transform="translate(300 122)">
+          <rect x="0" y="0" width="36" height="74" rx="6" fill="#F6F4F0" stroke="rgba(30,36,34,.6)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+          <rect class="ln" x="8" y="10" width="20" height="14" rx="2"/>
+          <path class="ln" d="M36 34 C50 36 52 58 44 70"/>
+          <circle class="halo" cx="18" cy="44" r="11"/><circle class="bulb" cx="18" cy="44" r="4"/>
+        </g>
+        <g class="car"><g transform="translate(196 162)">
+          <path d="M6 24 L10 12 C12 7 16 5 22 5 L50 5 C56 5 60 8 63 12 L70 22 L76 24 C79 25 80 27 80 30 L80 34 L2 34 L2 28 C2 26 4 24 6 24 Z" fill="#F6F4F0" stroke="rgba(30,36,34,.75)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+          <path d="M16 13 L20 8 H34 V20 H14 Z M38 8 H50 C54 8 57 10 59 13 L63 20 H38 Z" fill="none" stroke="rgba(30,36,34,.45)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <circle cx="20" cy="34" r="6" fill="#F6F4F0" stroke="rgba(30,36,34,.75)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+          <circle cx="63" cy="34" r="6" fill="#F6F4F0" stroke="rgba(30,36,34,.75)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+        </g></g>
+      </svg></div>
+      <div class="txt">
+        <div class="nm2">Reimagining Tomorrow's EV Charging</div>
+        <h3>EVs win in the city. They lose on the highway.</h3>
+        <div class="foot2"><span class="open">Open the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+    </a>
+
+    <a class="pc bb" style="--a:#3A3D3F" href="work/braille-beads/index.html" data-bridge="bb" aria-label="Enhancing the Learnability of Braille: open the case study">
+      <div class="frag"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="beads"></svg></div>
+      <div class="txt">
+        <div class="nm2">Enhancing the Learnability of Braille</div>
+        <h3>A child who loses their sight has to learn to read again.</h3>
+        <div class="hon">Silver Prize, Taiwan International Student Design Competition 2025</div>
+        <div class="foot2"><span class="open">Open the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+    </a>
+
+    <article class="pc sah" style="--a:#2D5FA8" tabindex="0" aria-label="Assisting Navigation and Safety in Pilgrimages: case study coming soon">
+      <div class="frag"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="mtn"></svg></div>
+      <div class="txt">
+        <div class="nm2">Assisting Navigation &amp; Safety in Pilgrimages</div>
+        <h3>On a mountain pilgrimage, the path, the weather and the signal can all fail at once.<span class="dr"></span></h3>
+        <div class="hon">Finalist, Smart India Hackathon 2023</div>
+        <div class="foot2"><span class="soon"><i></i>Case study coming soon</span></div>
+      </div>
+    </article>
+
+    <article class="pc adx" style="--a:#5B3FD0" tabindex="0" aria-label="Making Ads feel Part of the Game: case study coming soon">
+      <div class="frag"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="tiles"></svg></div>
+      <div class="txt">
+        <div class="nm2">Making Ads feel Part of the Game</div>
+        <h3>For most players, ads are the price of the game.</h3>
+        <div class="foot2"><span class="soon"><i></i>Case study coming soon</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ the mentors: one panel, two voices; each drawing acts out the mentor's own words ============ -->
+<style>
+.says{padding:0 var(--edge) clamp(96px,14vh,140px)}
+.says .hd{margin:0 0 clamp(36px,6vh,56px)}
+.says h2{margin:10px 0 0;font-family:"Fraunces",Georgia,serif;font-weight:340;font-size:clamp(36px,4.2vw,60px);line-height:1.04;letter-spacing:-.015em;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0}
+.panel{--pad:clamp(22px,2.4vw,32px);display:grid;background:#F6F4F0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(30,36,34,.1);padding:var(--pad) 0 0;color:var(--ink)}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr auto auto auto}
+.rec{margin:0;display:grid;grid-row:span 4;grid-template-rows:subgrid}
+.rec>*{padding-inline:var(--pad)}
+.rec .lead{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:350;font-size:clamp(25px,2.2vw,32px);line-height:1.2;letter-spacing:-.01em;font-variation-settings:"opsz" 96,"SOFT" 100,"WONK" 0;text-wrap:balance;text-indent:-.3em}
+.scene{margin-top:clamp(20px,3.4vh,34px);border-bottom:1px solid rgba(30,36,34,.32)}
+.scene svg{display:block;width:100%;max-width:440px;height:auto;overflow:visible}
+.rec .more{padding-top:clamp(20px,3vh,28px);font-size:16px;line-height:1.6;color:#444B47}
+.rec .more p{margin:0;max-width:52ch}
+.rec figcaption{padding-top:20px;padding-bottom:var(--pad);display:grid;justify-items:start;align-content:start;font-size:15px;line-height:1.6;color:#5C6360}
+.rec .name{font-size:17px;line-height:1.5;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(30,36,34,.25);text-decoration-thickness:1px;text-underline-offset:5px;margin-bottom:3px;transition:color .3s,text-decoration-color .3s}
+@media (hover:hover){.rec .name:hover{color:var(--water);text-decoration-color:currentColor}}
+.says .src{margin:18px 0 0;text-align:right;font-size:15px}
+.says .src a{display:inline-block;padding:8px 0;color:var(--ink);font-weight:500;text-decoration-color:rgba(30,36,34,.28);text-decoration-thickness:1px;text-underline-offset:5px;transition:color .3s}
+@media (hover:hover){.says .src a:hover{color:var(--water)}}
+@media (max-width:900px){.says .src{text-align:left}}
+.says a:focus-visible{outline:2px solid var(--water);outline-offset:4px;border-radius:6px}
+@media (max-width:900px){.recs{grid-template-columns:1fr;grid-template-rows:none}.rec{grid-row:auto;grid-template-rows:none}.rec+.rec{padding-top:clamp(36px,6vh,56px);border-top:1px solid rgba(30,36,34,.14)}.rec .lead{text-indent:0}}
+/* no stone unturned: every stone is turned over, then, after a beat, the smallest one too */
+.scene .o{fill:#F6F4F0;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.scene .up{display:none}
+.scene .up .o{fill:var(--water);stroke:var(--water)}.scene .up .band{fill:none;stroke:#F6F4F0;stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* versatile: the same water takes the shape of whatever holds it */
+.scene .wa{fill:var(--water);transform:translate(0,var(--h))}
+.scene.play .wa{animation:fill 1s cubic-bezier(.3,.1,.25,1) var(--d) both}
+@keyframes fill{0%{transform:translate(-26px,var(--h))}70%{transform:translate(8px,-2px)}100%{transform:none}}
+.scene .o.no{fill:none}
+.scene.rest *{animation-duration:0s!important;animation-delay:0s!important}
+@media (prefers-reduced-motion:reduce){.scene .wa{transform:none}}
+</style>
+<section class="says" id="mentors" aria-labelledby="says-h">
+  <div class="hd"><div class="k">Recommendations</div><h2 id="says-h">From mentors who've guided my work.</h2></div>
+  <div class="panel">
+  <div class="recs">
+    <figure class="rec stones">
+      <blockquote class="lead">“He left no stone unturned during the research phase, engaging actively with all stakeholders…”</blockquote>
+      <div class="scene" data-scene="stones" aria-hidden="true"><svg viewBox="0 0 520 132" preserveAspectRatio="xMinYMax meet"></svg></div>
+      <div class="more"><p>“He has a meticulous approach, a thoroughgoing attitude and active creativity, leading to usable and relevant design solutions and&nbsp;experiences.”</p></div>
+      <figcaption><a class="name" href="https://www.linkedin.com/in/sudhir-bania-b5090518" target="_blank" rel="noopener">Sudhir Bania</a><span>Assistant Professor, NMIMS School of Design</span><span>Mentored my capstone</span></figcaption>
+    </figure>
+    <figure class="rec vessels">
+      <blockquote class="lead">“He's bright, quick to grasp concepts and quite versatile as a designer.”</blockquote>
+      <div class="scene" data-scene="vessels" aria-hidden="true"><svg viewBox="0 0 520 132" preserveAspectRatio="xMinYMax meet"></svg></div>
+      <div class="more"><p>“Furthermore, his enthusiasm and sense of humour were equally infectious. I'd recommend him for agile teams working on interesting&nbsp;projects.”</p></div>
+      <figcaption><a class="name" href="https://www.linkedin.com/in/syamantakgupta" target="_blank" rel="noopener">Syamantak Gupta</a><span>Lead UX Designer, PlaySimple Games</span><span>Mentored my internship</span></figcaption>
+    </figure>
+  </div>
+  </div>
+  <p class="src"><a href="https://www.linkedin.com/in/pranay-saksena/details/recommendations/" target="_blank" rel="noopener">See them on LinkedIn</a></p>
+</section>
+<!-- shared site footer: one source, site_build/footer.html -->
+<div class="psf" role="contentinfo">
+  <div class="psf-in">
+    <div class="psf-main">
+      <p class="psf-hi">Say <i>hi</i> back.</p>
+      <div class="psf-mail"><button type="button" class="cpy" data-copy="pranay.saksena@gmail.com" aria-label="Copy email address, pranay.saksena@gmail.com" title="Copy pranay.saksena@gmail.com"><span class="tx"><span class="ad">pranay.saksena@gmail.com</span><span class="ok" aria-hidden="true">Copied</span></span><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg><span class="say-ok" role="status"></span></button></div>
+      <ul class="psf-links">
+        <li><a href="https://www.linkedin.com/in/pranay-saksena" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.behance.net/pranaysaksena" target="_blank" rel="noopener">Behance</a></li>
+        <li><a href="resume/Pranay_Saksena_Resume.pdf" download="Pranay_Saksena_Resume.pdf">Résumé</a></li>
+      </ul>
+    </div>
+    <div class="psf-end"><span>Pranay Saksena · Product Designer, Mumbai</span></div>
+  </div>
+</div>
+<!-- /footer -->
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.getElementById('bar'), barH = () => bar.offsetHeight;
+  const rise = () => bar.classList.toggle('up', scrollY > 6); rise(); addEventListener('scroll', rise, {passive: true});
+  const first = document.getElementById('first'), cv = document.getElementById('field'), ctx = cv.getContext('2d');
+  let W, H, D, cols, rows, cell, grid, edge = .05;
+  const touches = [];            // places the surface has been pressed; they relax slowly
+  const P = {x: -1e4, y: -1e4, on: false, last: 0};
+
+  const size = () => {
+    D = Math.min(2, devicePixelRatio || 1);
+    W = first.clientWidth; H = first.clientHeight;
+    cv.width = W * D; cv.height = H * D;
+    edge = document.querySelector('.who').offsetLeft / W;   // the quiet corner sits wherever the words sit
+    cell = W < 700 ? 9 : 11;
+    cols = Math.ceil(W / cell) + 1; rows = Math.ceil(H / cell) + 1;
+    grid = new Float32Array(cols * rows);
+  };
+
+  const water = getComputedStyle(document.documentElement).getPropertyValue('--water').trim();
+  // one contour line of a grid of heights (marching squares)
+  const trace = (ctx, grid, cols, rows, cell, L) => {
+    for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+      const a = grid[j * cols + i], b = grid[j * cols + i + 1], c = grid[(j + 1) * cols + i + 1], d = grid[(j + 1) * cols + i];
+      const idx = (a > L) | ((b > L) << 1) | ((c > L) << 2) | ((d > L) << 3);
+      if (idx === 0 || idx === 15) continue;
+      const x = i * cell, y = j * cell;
+      const e = [
+        [x + cell * (L - a) / (b - a), y],
+        [x + cell, y + cell * (L - b) / (c - b)],
+        [x + cell * (L - d) / (c - d), y + cell],
+        [x, y + cell * (L - a) / (d - a)]
+      ];
+      const seg = (p, q) => { ctx.moveTo(e[p][0], e[p][1]); ctx.lineTo(e[q][0], e[q][1]); };
+      switch (idx) {
+        case 1: case 14: seg(3, 0); break;
+        case 2: case 13: seg(0, 1); break;
+        case 3: case 12: seg(3, 1); break;
+        case 4: case 11: seg(1, 2); break;
+        case 5: seg(3, 0); seg(1, 2); break;
+        case 6: case 9: seg(0, 2); break;
+        case 7: case 8: seg(3, 2); break;
+        case 10: seg(0, 1); seg(2, 3); break;
+      }
+    }
+  };
+
+  // a slow, deep field: a few long waves that never quite repeat
+  const field = (x, y, t) => {
+    const u = x / 520, v = y / 520;
+    let f = Math.sin(u * 1.3 + t * .021 + Math.sin(v * 1.1 + t * .013) * 1.4)
+          + .7 * Math.sin(v * 1.9 - t * .017 + Math.cos(u * .8 - t * .011) * 1.2)
+          + .45 * Math.sin((u + v) * 2.6 + t * .029)
+          + .25 * Math.sin(u * 4.1 - v * 3.3 - t * .023);
+    // the quiet corner: the field flattens where the words sit
+    const qx = x / W, qy = y / H;
+    const quiet = Math.max(0, 1 - Math.hypot((qx - edge) * 1.5, (qy - .86) * 1.9));
+    const q = Math.min(1, quiet * 1.3) * .9; f = f * (1 - q) + .1 * q;   // settles between two contour levels, so no line crosses the words
+    // presses: a soft hollow that fills back in, late
+    for (const p of touches) {
+      const d2 = ((x - p.x) ** 2 + (y - p.y) ** 2) / (p.r * p.r);
+      if (d2 < 9) f -= p.a * Math.exp(-d2);
+    }
+    return f;
+  };
+
+  const LEVELS = [];
+  for (let k = -2.2; k <= 2.2001; k += .2) LEVELS.push(+k.toFixed(2));
+
+  const draw = (now) => {
+    const t = now / 1000 * 6;
+    // presses relax
+    for (let i = touches.length - 1; i >= 0; i--) {
+      const p = touches[i];
+      p.a += (p.target - p.a) * .03;           // sinks slowly
+      if (p.released) p.target *= .985;        // and fills back in, slower
+      if (p.released && p.a < .01) touches.splice(i, 1);
+    }
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) grid[j * cols + i] = field(i * cell, j * cell, t);
+
+    ctx.setTransform(D, 0, 0, D, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = 'round';
+    for (const L of LEVELS) {
+      const main = Math.abs(L) < .001;       // one contour, the waterline, carries the colour
+      ctx.beginPath();
+      trace(ctx, grid, cols, rows, cell, L);
+      if (main) { ctx.strokeStyle = water; ctx.globalAlpha = .85; ctx.lineWidth = 1.5; }
+      else { const depth = 1 - Math.abs(L) / 2.4; ctx.strokeStyle = `rgba(30,36,34,${(.07 + depth * .13).toFixed(3)})`; ctx.lineWidth = 1; }
+      ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    const y0 = barH(), g = ctx.createLinearGradient(0, y0, 0, y0 + 80);
+    g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, y0 + 80); ctx.globalCompositeOperation = 'source-over';
+  };
+
+  // keep the words on still water: lines thin out around them
+  const hush = () => {
+    const w = document.querySelector('.who').getBoundingClientRect(), r = first.getBoundingClientRect();
+    const cx = w.left - r.left + w.width * .45, cy = w.top - r.top + w.height * .5, rr = Math.max(w.width, w.height) * .95;
+    const g = ctx.createRadialGradient(cx, cy, rr * .35, cx, cy, rr);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+  };
+  // the pointer rests on the surface; the longer it stays still, the deeper it presses
+  let active = null;
+  const press = (x, y) => {
+    const r = first.getBoundingClientRect(); x -= r.left; y -= r.top;
+    if (!active || Math.hypot(x - active.x, y - active.y) > 70) {
+      if (active) active.released = true;
+      active = {x, y, r: Math.min(W, H) * .11, a: 0, target: .9, released: false};
+      touches.push(active);
+      if (touches.length > 14) touches.shift();
+    } else { active.x += (x - active.x) * .2; active.y += (y - active.y) * .2; }
+  };
+  const lift = () => { if (active) active.released = true; active = null; };
+  first.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) press(e.clientX, e.clientY); });
+  first.addEventListener('pointerdown', e => press(e.clientX, e.clientY));
+  first.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') lift(); });
+  first.addEventListener('pointerleave', lift);
+
+  // drawn whenever any of it is on screen, asked fresh on every frame; and drawn again at once after anything that empties the canvas
+  const paint = now => { if (W && H) { draw(rm ? 0 : now); hush(); } };
+  const loop = now => { requestAnimationFrame(loop); if (scrollY < first.offsetTop + first.offsetHeight) paint(now); };
+  const renew = () => { size(); paint(performance.now()); };
+  renew(); new ResizeObserver(() => { if (first.clientWidth !== W || first.clientHeight !== H) renew(); }).observe(first);
+  addEventListener('resize', renew); addEventListener('pageshow', renew); cv.addEventListener('contextrestored', renew);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renew(); });
+  if (!rm) requestAnimationFrame(loop);
+  requestAnimationFrame(() => requestAnimationFrame(() => first.classList.add('ready')));
+
+  // ---------- the work ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  // Braille Beads: ten beads evenly along the ring; the front bead raises the letter "p"
+  document.getElementById('beads').innerHTML = PS.beads();
+  // Sahayatri: a mountain seen from above, as contour rings (the same language as the first screen); a dotted path climbs to the top
+  {
+    const g = document.getElementById('mtn'); let h = '';
+    const cx = 214, cy = 118;
+    for (let k = 0; k < 8; k++) {
+      const R = 112 - k * 13.5, pts = [];
+      for (let i = 0; i <= 96; i++) {
+        const t = i / 96 * Math.PI * 2;
+        const r = R * (1 + .12 * Math.sin(3 * t + k * .35) + .06 * Math.cos(5 * t - k * .5)) ;
+        pts.push(`${(cx + r * 1.55 * Math.cos(t) * .62).toFixed(1)},${(cy + r * Math.sin(t) * .78).toFixed(1)}`);
+      }
+      h += `<path class="ln" style="stroke:rgba(30,36,34,${(.1 + k * .045).toFixed(3)})" d="M${pts.join(' L')} Z"/>`;
+    }
+    const d = 'M62 232 C96 218 104 196 92 178 S104 140 136 146 S170 172 184 150 S168 118 192 112 S212 122 214 118';
+    h += `<path class="ac path" d="${d}"/><path class="mask" d="${d}"/>`;
+    h += `<g class="flag"><circle cx="214" cy="118" r="5" fill="var(--a)"/><path d="M214 118 V96" stroke="var(--a)" stroke-width="1.4"/><path d="M214 96 L231 101 L214 106 Z" fill="var(--a)"/></g>`;
+    g.innerHTML = h;
+    const m = g.querySelector('.mask'); m.style.setProperty('--L', m.getTotalLength());
+  }
+  // Ad Experience: a board of word tiles with one space kept for the ad
+  {
+    const g = document.getElementById('tiles'); let h = '';
+    const word = 'ROLLWORDSPLAY'.split(''); let n = 0;
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
+      const x = 74 + c * 44, y = 34 + r * 44;
+      if (r >= 1 && r <= 2 && c >= 3 && c <= 4) continue;
+      const L = word[n++ % word.length];
+      h += `<rect x="${x}" y="${y}" width="36" height="36" rx="7" fill="#F6F4F0" stroke="rgba(30,36,34,.35)" stroke-width="1.1" vector-effect="non-scaling-stroke"/><text x="${x + 18}" y="${y + 24}" text-anchor="middle" font-family="General Sans" font-weight="500" font-size="15" fill="rgba(30,36,34,.55)">${L}</text>`;
+    }
+    h += `<rect class="ac slot" x="206" y="78" width="80" height="80" rx="10" style="stroke:rgba(91,63,208,.5)"/>`;
+    h += `<g class="drop"><rect x="206" y="78" width="80" height="80" rx="10" fill="var(--a)"/><text x="246" y="124" text-anchor="middle" font-family="General Sans" font-weight="500" font-size="18" fill="#F6F4F0">Ad</text><circle cx="234" cy="138" r="2.4" fill="#F6F4F0"/><circle cx="246" cy="138" r="2.4" fill="#F6F4F0" opacity=".6"/><circle cx="258" cy="138" r="2.4" fill="#F6F4F0" opacity=".3"/></g>`;
+    g.innerHTML = h;
+  }
+  // every drawing on the page takes its turn through one stage (shared/stage.js)
+  const stones = document.querySelector('.scene[data-scene="stones"]'), vessels = document.querySelector('.scene[data-scene="vessels"]');
+  // the words come first: a mentor's drawing waits a moment the first time, unless its neighbour has just played
+  const words = sc => first => { const w = !first ? 0 : sc === vessels && innerWidth > 900 ? .3 : 1.1; sc.style.setProperty('--w', w + 's'); return w * 1000; };
+  const stage = PS.stage('home', [
+    ...[...document.querySelectorAll('.pc')].map(el => { const kind = ['ev', 'bb', 'sah', 'adx'].find(k => el.classList.contains(k)); return {id: kind, kind, el, art: el.querySelector('.frag'), tap: el.tagName !== 'A'}; }),
+    ...[stones, vessels].map(el => ({id: el.dataset.scene, kind: el.dataset.scene, el, art: el, tap: true, before: words(el)}))
+  ], () => barH());
+  const settle = stage.settle, wake = () => stage.wake();
+
+  // ---------- the bridge: the card grows, its ground spreads from its point; closing plays it backwards ----------
+  {
+    const {store, take} = PS;
+    document.querySelectorAll('a.pc[data-bridge]').forEach(a => {
+      a.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // new tab: no bridge
+        e.preventDefault();
+        store('ps-return', {id: a.dataset.bridge, y: scrollY, top: a.getBoundingClientRect().top - (new DOMMatrix(getComputedStyle(a).transform).m42 || 0)});
+        PS.open(a, {kind: a.dataset.bridge, href: a.getAttribute('href'), cls: 'bridge ' + a.dataset.bridge + ' play', fragCls: 'frag', fragSel: '.frag', radius: 24});
+      });
+      // start fetching a case study as soon as someone shows interest in it
+      a.addEventListener('pointerenter', () => { if (a.dataset.pf) return; a.dataset.pf = 1; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.getAttribute('href'); document.head.appendChild(l); });
+    });
+    addEventListener('pageshow', e => {
+      document.querySelectorAll('.bridge').forEach(b => b.remove());
+      document.querySelectorAll('.pc').forEach(c => c.style.visibility = '');
+      PS.reset();
+      const nav = performance.getEntriesByType('navigation')[0];
+      const backward = e.persisted || (nav && nav.type === 'back_forward');
+      const r = take('ps-return');
+      const back = r && (r.toWork || backward);
+      const card = r && document.querySelector(`.pc[data-bridge="${r.id}"]`);
+      if (!card || !back) { PS.hold(); if (window.PSQ) stage.wake(0); return; }
+      window.PSQ = true;
+      if (r.toWork) scrollTo({top: card.getBoundingClientRect().top + scrollY - barH() - Math.max(20, (innerHeight - barH() - card.offsetHeight) / 2), behavior: 'instant'});
+      else { const want = r.top != null ? scrollY + card.getBoundingClientRect().top - r.top : r.y; if (Math.abs(scrollY - want) > 2) scrollTo({top: want, behavior: 'instant'}); }
+      PS.fold(card, {kind: r.id, svg: card.querySelector('.frag svg'), rest: () => settle(card), done: wake});
+    });
+  }
+  // ---------- the mentors: each drawing acts out the mentor's own words ----------
+  {
+    const Y = 132, G = el => document.querySelector(`.scene[data-scene="${el}"] svg`);
+    // river stones: soft, flat-bottomed, no two alike. x, width, height, lean
+    const stone = (x, w, h, k) => `M${x + w * .12} ${Y} C${x - w * .05} ${Y - h * .04} ${x - w * .03} ${Y - h * (.62 + k)} ${x + w * .2} ${Y - h * (.88 + k * .4)} C${x + w * .42} ${Y - h * 1.08} ${x + w * .7} ${Y - h * (1.02 - k)} ${x + w * .88} ${Y - h * .66} C${x + w * 1.05} ${Y - h * .34} ${x + w * 1.03} ${Y - h * .02} ${x + w * .86} ${Y} Z`;
+    const row = [[4, 82, 44, .06], [92, 56, 30, -.08], [154, 108, 66, .1], [268, 50, 28, .04], [324, 84, 48, -.1], [414, 62, 30, .08], [484, 20, 13, 0]];
+    G('stones').innerHTML = row.map(([x, w, h, k], i) => {
+      const o = stone(x, w, h, k), d = (i < 6 ? .25 + i * .2 : 2.15).toFixed(2);
+      const b = w < 30 ? '' : [.36, .6].map((f, n) => `<path class="band" d="M${x + w * (.16 + n * .04)} ${Y - h * f} C${x + w * .36} ${Y - h * (f + .16)} ${x + w * .62} ${Y - h * (f - .1)} ${x + w * (.84 - n * .06)} ${Y - h * (f + .03)}"/>`).join('');
+      return `<g class="st" data-d="${d}" data-x="${x + w / 2}"><g class="dn"><path class="o" d="${o}"/></g><g class="up"><path class="o" d="${o}"/>${b}</g></g>`;
+    }).join('');
+    // vessels: five shapes, one water. path, where the water stops, any handle
+    const V = [
+      x => ({p: `M${x} 34 L${x + 6} ${Y} H${x + 46} L${x + 52} 34`, top: 58}),
+      x => ({p: `M${x} 78 C${x} 118 ${x + 30} ${Y} ${x + 42} ${Y} H${x + 80} C${x + 92} ${Y} ${x + 122} 118 ${x + 122} 78`, top: 92}),
+      x => ({p: `M${x + 32} 22 C${x + 38} 52 ${x} 62 ${x} 94 C${x} 118 ${x + 20} ${Y} ${x + 32} ${Y} H${x + 62} C${x + 74} ${Y} ${x + 94} 118 ${x + 94} 94 C${x + 94} 62 ${x + 56} 52 ${x + 62} 22`, top: 74}),
+      x => ({p: `M${x} 76 V${Y - 18} Q${x} ${Y} ${x + 18} ${Y} H${x + 52} Q${x + 70} ${Y} ${x + 70} ${Y - 18} V76`, top: 90, h: `M${x + 70} 86 C${x + 94} 86 ${x + 94} 118 ${x + 68} 118`}),
+      x => ({p: `M${x} 112 L${x + 3} ${Y} H${x + 19} L${x + 22} 112`, top: 117})
+    ], X = [4, 86, 238, 362, 482];
+    G('vessels').innerHTML = V.map((f, i) => {
+      const {p, top, h} = f(X[i]), d = (i < 4 ? .25 + i * .34 : 2.15).toFixed(2), w = i === 4 ? 1.2 : 3;
+      let wave = `M${X[i] - 60} ${top}`; for (let q = 0; q < 8; q++) wave += ` q15 ${q % 2 ? w : -w} 30 0`;
+      return `<clipPath id="v${i}"><path d="${p} Z"/></clipPath>${h ? `<path class="o no" d="${h}"/>` : ''}<path class="o" d="${p}" style="stroke:none"/><g clip-path="url(#v${i})"><path class="wa" style="--d:calc(var(--w,0s) + ${d}s);--h:${Y - top + 6}px" d="${wave} V${Y + 6} H${X[i] - 60} Z"/></g><path class="o no" d="${p}"/>`;
+    }).join('');
+    const st = stones;
+    // turning the stones: each is redrawn on every frame (a stretched, cached picture is what looked blurred on desktop)
+    {
+      const T = .7, all = [...st.querySelectorAll('.st')].map(g => ({g, d: +g.dataset.d, x: +g.dataset.x, dn: g.querySelector('.dn'), up: g.querySelector('.up')}));
+      const pose = (o, p) => {   // p: 0 lying as found, 1 turned over
+        p = Math.min(1, Math.max(0, p));
+        const e = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p), moving = p > 0 && p < 1;
+        o.up.style.display = e >= .5 ? 'inline' : 'none'; o.dn.style.display = e >= .5 ? 'none' : 'inline';
+        if (moving) o.g.setAttribute('transform', `translate(${o.x} ${(Y - 20 * Math.sin(Math.PI * p)).toFixed(2)}) rotate(${(-5 * Math.sin(2 * Math.PI * p)).toFixed(2)}) scale(1 ${Math.max(.03, Math.abs(Math.cos(Math.PI * e))).toFixed(3)}) translate(${-o.x} ${-Y})`);
+        else o.g.removeAttribute('transform');
+      };
+      let raf = 0;
+      const run = () => {
+        cancelAnimationFrame(raf);
+        if (!rm && !st.classList.contains('play')) { all.forEach(o => pose(o, 0)); return; }
+        if (rm || st.classList.contains('rest')) { all.forEach(o => pose(o, 1)); return; }
+        const t0 = performance.now(), w = parseFloat(st.style.getPropertyValue('--w')) || 0;
+        const step = now => { const t = (now - t0) / 1000 - w; let busy = false; all.forEach(o => { const p = (t - o.d) / T; pose(o, p); if (p < 1) busy = true; }); if (busy) raf = requestAnimationFrame(step); };
+        step(t0);
+      };
+      let was = st.className;
+      new MutationObserver(() => { if (st.className === was) return; if (was.includes('rest') && st.className === 'scene play') { was = st.className; return; } was = st.className; run(); }).observe(st, {attributes: true, attributeFilter: ['class']});
+      run();
+    }
+  }
+  // card size follows the screen's height: a row of two whole cards, with the next row just showing beneath
+  const cards = document.querySelector('.grid');
+  const fit = () => {
+    if (!cards) return;
+    cards.style.setProperty('--artmax', 'none'); cards.style.alignItems = 'start';
+    const txt = Math.max(...[...cards.querySelectorAll('.pc .txt')].map(t => t.offsetHeight));
+    cards.style.alignItems = '';
+    const gap = parseFloat(getComputedStyle(cards).rowGap) || 24, peek = Math.max(48, innerHeight * .07);
+    cards.style.setProperty('--artmax', Math.max(150, innerHeight - barH() - txt - 24 - gap - peek) + 'px');
+    const panel = document.querySelector('.panel');   // side by side, the recommendations stand as tall as a project card
+    panel.style.height = innerWidth > 900 ? cards.querySelector('.pc').offsetHeight + 'px' : '';
+  };
+  fit();
+  // a phone's address bar hiding or showing changes the height, not the width: the cards must not answer to that
+  let fitW = innerWidth; addEventListener('resize', () => { if (matchMedia('(hover: none)').matches && innerWidth === fitW) return; fitW = innerWidth; fit(); }); if (document.fonts) document.fonts.ready.then(fit);
+  // the lit place: Work while the work section crosses the middle of the screen, Home everywhere else
+  { const w = document.getElementById('work'), a = document.querySelector('.top [data-top]'), b = document.querySelector('.top [data-jump]');
+    const lit = () => { const r = w.getBoundingClientRect(), m = innerHeight / 2, on = r.top < m && r.bottom > m; (on ? b : a).setAttribute('aria-current', on ? 'true' : 'page'); (on ? a : b).removeAttribute('aria-current'); };
+    lit(); addEventListener('scroll', lit, {passive: true}); addEventListener('resize', lit); addEventListener('pageshow', lit);
+    a.addEventListener('click', e => { e.preventDefault(); glide(0); }); document.querySelector('.top .nm').addEventListener('click', e => { e.preventDefault(); glide(0); }); }
+  // in-page jumps, without writing a #hash: a slow, eased glide, the pace of the rest of the page
+  const glide = to => {
+    to = Math.max(0, Math.min(to, document.documentElement.scrollHeight - innerHeight));
+    if (rm) { scrollTo({top: to, behavior: 'instant'}); return; }
+    const from = scrollY, d = to - from, T = Math.min(1400, Math.max(900, Math.abs(d) * .7)), t0 = performance.now();
+    let stop = false; const cancel = () => { stop = true; };
+    addEventListener('wheel', cancel, {once: true, passive: true}); addEventListener('touchstart', cancel, {once: true, passive: true}); addEventListener('keydown', cancel, {once: true});
+    const step = now => { if (stop) return; const k = Math.min(1, (now - t0) / T), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; scrollTo({top: from + d * e, behavior: 'instant'}); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const workY = () => { const t = document.getElementById('work'); return (t.querySelector('.hd') || t).getBoundingClientRect().top + scrollY - barH() - 36; };
+  if (window.PSWORK) { const go = () => scrollTo({top: workY(), behavior: 'instant'}); go(); if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go)); }
+  document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.getElementById(a.dataset.jump);
+    glide((t.querySelector('.hd') || t).getBoundingClientRect().top + scrollY - barH() - 36);
+  }));
+}
+</script>
+<script src="shared/footer.js"></script>
+</body>
+</html>

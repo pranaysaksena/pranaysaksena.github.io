@@ -1,0 +1,106 @@
+/* Portfolio site layer for case studies: the way back, and "While you're here".
+   Everything is prefixed psm- so it never touches the case study's own styles. */
+@font-face{font-family:"PSM Fraunces";src:url(../fonts/fraunces-latin-full-normal.woff2) format("woff2-variations"),url(../fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* ---------- the way back ---------- */
+.psm-back{position:absolute;z-index:6;top:max(20px,env(safe-area-inset-top));left:calc((100% - min(100%, var(--w, 1180px))) / 2 + max(5vw,18px));display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;
+  color:#fff;text-decoration:none;font:500 15px/1 "General Sans",system-ui,sans-serif;background:rgba(10,14,14,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);transition:background .3s cubic-bezier(.22,.8,.24,1),box-shadow .3s cubic-bezier(.22,.8,.24,1);-webkit-tap-highlight-color:transparent}
+.psm-back svg,.psm-nb svg{width:18px;height:18px;flex:none;transition:transform .35s cubic-bezier(.22,.8,.24,1)}
+@media (hover:hover){.psm-back:hover{background:rgba(10,14,14,.38);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}}
+@media (hover:hover){.psm-back:hover svg,.psm-nb:hover svg{transform:translateX(-3px)}}
+.psm-back:focus-visible,.psm-nb:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.psm-nb{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;margin-right:-10px;border-radius:50%;color:inherit;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:box-shadow .3s,background .3s;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.psm-nb:hover{box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);background:rgba(0,0,0,.04)}}
+.psm-nb:focus-visible{outline-color:currentColor}
+@media (max-width:600px){
+  .psm-back{width:44px;padding:0;justify-content:center;gap:0}
+  .psm-back span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .psm-nb{width:44px;height:44px;margin-right:-6px}
+}
+
+/* ---------- While you're here ---------- */
+.psm{background:#E9E6DF;color:#1E2422;padding:clamp(96px,14vh,140px) 0 clamp(96px,14vh,140px);font:400 17px/1.6 "General Sans",system-ui,sans-serif}
+.psm-in{padding:0 max(clamp(22px,6vw,72px),calc(50% - 560px))}
+.psm-k{font-size:16px;line-height:1.4;font-weight:500;color:#2F6F69;letter-spacing:.01em;margin:0}
+.psm-h{margin:10px 0 0;font-family:"PSM Fraunces",Georgia,serif;font-weight:340;font-size:clamp(36px,4.2vw,60px);line-height:1.04;letter-spacing:-.015em;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;color:#1E2422;max-width:none}
+.psm-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(28px,5vh,44px)}
+.psm-arrows{display:none;gap:8px}
+.psm-arrows button{width:44px;height:44px;border-radius:50%;border:0;background:#F6F4F0;color:#1E2422;box-shadow:inset 0 0 0 1px rgba(30,36,34,.25);cursor:pointer;display:grid;place-items:center;transition:box-shadow .3s,opacity .3s}
+@media (hover:hover){.psm-arrows button:hover{box-shadow:inset 0 0 0 1px #1E2422}}
+.psm-arrows button:disabled{opacity:.35;cursor:default}
+.psm-arrows svg{width:18px;height:18px}
+.psm-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+@media (max-width:900px){
+  .psm-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(clamp(22px,6vw,72px) * -1);padding:4px clamp(22px,6vw,72px) 12px;scroll-padding:0 clamp(22px,6vw,72px);scrollbar-width:none}
+  .psm-row::-webkit-scrollbar{display:none}
+  .psm-row>*{flex:0 0 46%;scroll-snap-align:start}
+}
+@media (min-width:601px) and (max-width:900px){.psm-arrows{display:flex}}
+@media (max-width:600px){.psm-row>*{flex-basis:80%}}
+
+/* the cards: the same family as Home's */
+.psm-c{--a:#1E2422;position:relative;display:flex;flex-direction:column;border-radius:22px;background:#F6F4F0;box-shadow:inset 0 0 0 1px rgba(30,36,34,.1);text-decoration:none;color:#1E2422;overflow:hidden;
+  transition:transform .5s cubic-bezier(.22,.8,.24,1),box-shadow .5s cubic-bezier(.22,.8,.24,1),background .5s;-webkit-tap-highlight-color:transparent;border:0;min-height:0}
+a.psm-c{cursor:pointer}
+a.psm-c:focus-visible{transform:translateY(-5px);background:#F6F4F0;box-shadow:inset 0 0 0 1px rgba(30,36,34,.22),0 24px 46px -30px rgba(30,36,34,.45)}
+@media (hover:hover){a.psm-c:hover{transform:translateY(-5px);background:#F6F4F0;box-shadow:inset 0 0 0 1px rgba(30,36,34,.22),0 24px 46px -30px rgba(30,36,34,.45)}}
+a.psm-c:focus-visible{outline:2px solid #2F6F69;outline-offset:4px}
+.psm-f{position:relative;aspect-ratio:16/10;max-height:var(--artmax,none);border-bottom:1px solid rgba(30,36,34,.08)}
+.psm-f svg{overflow:visible;position:absolute;inset:0;width:100%;height:100%;display:block;opacity:1;transform:none;aspect-ratio:auto;max-height:none}
+.psm-t{padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;flex:1}
+.psm-n{font-size:14px;font-weight:500;color:var(--a)}
+.psm-c h3{margin:8px 0 0;font-family:"PSM Fraunces",Georgia,serif;font-weight:360;font-size:clamp(20px,1.7vw,24px);line-height:1.18;letter-spacing:-.008em;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0;color:#1E2422}
+.psm-hon{margin-top:10px;font-size:13px;line-height:1.45;color:#6A706C}
+.psm-ft{margin-top:auto;padding-top:20px}
+.psm-open{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;background:#1E2422;color:#E9E6DF;font-size:14px;font-weight:500;transition:background .4s,gap .4s}
+.psm-open svg{width:15px;height:15px}
+a.psm-c:focus-visible .psm-open{background:var(--a);gap:13px}
+@media (hover:hover){a.psm-c:hover .psm-open{background:var(--a);gap:13px}}
+.psm-soon{font-size:14px;color:#6A706C;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.psm-soon i{width:7px;height:7px;border-radius:50%;border:1.5px solid #6A706C}
+
+/* drawings and their one gesture */
+.psm-f .ln{fill:none;stroke:rgba(30,36,34,.28);stroke-width:1;vector-effect:non-scaling-stroke}
+.psm-f .ac{fill:none;stroke:var(--a);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.psm-ev .car{transform:translateX(-210px);opacity:0}
+.psm-ev .bulb,.psm-ev .halo{fill:#D9705C}
+.psm-ev.ps-live .bulb,.psm-ev.ps-live .halo{animation:psmfail 1.8s steps(1) 1}
+.psm-ev .halo{opacity:.18}
+@keyframes psmfail{0%,100%{opacity:1}9%{opacity:.25}12%{opacity:1}55%{opacity:.3}58%{opacity:1}}
+.psm-ev.play .car{transform:none;opacity:1;transition:transform 1.8s cubic-bezier(.2,.75,.25,1) .2s,opacity .6s ease .2s}
+.psm-ev.play .bulb{fill:var(--a);transition:fill .6s ease 1.9s}
+.psm-ev.play .halo{fill:var(--a);opacity:.2;transition:fill .6s ease 1.9s}
+.psm-bb .pin{fill:#F6F4F0;stroke:var(--a);stroke-width:1.2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;transform:scale(.55)}
+.psm-bb.play .pin.up{fill:var(--a);transform:scale(1);transition:transform .5s cubic-bezier(.3,1.6,.5,1) var(--d),fill .3s ease var(--d)}
+.psm-sah .path{stroke-dasharray:3 6}
+.psm-sah .mask{stroke:#F6F4F0;stroke-width:6;fill:none;stroke-dasharray:var(--L) var(--L);stroke-dashoffset:0}
+.psm-sah.play .mask{stroke-dashoffset:calc(var(--L) * -1);transition:stroke-dashoffset 2s cubic-bezier(.45,.05,.35,1) .2s}
+.psm-sah .flag{opacity:0;transform:translateY(-14px)}
+.psm-sah.play .flag{opacity:1;transform:none;transition:transform .6s cubic-bezier(.3,1.5,.5,1) 2.1s,opacity .3s ease 2.1s}
+.psm-adx .drop{transform:translateY(-90px);opacity:0}
+.psm-adx.play .drop{transform:none;opacity:1;transition:transform .9s cubic-bezier(.3,1.35,.5,1) .3s,opacity .3s ease .3s}
+.psm-adx .slot{stroke-dasharray:4 5}
+.psm-adx.play .slot{opacity:0;transition:opacity .3s ease 1s}
+
+/* the bridge, from here to the next case study */
+.psm-bridge{position:fixed;z-index:2147483000;overflow:hidden;pointer-events:none;background:#F6F4F0;border-radius:22px}
+.psm-bridge .psm-f{position:absolute;aspect-ratio:auto;border:0}
+.psm-bridge .flood{position:absolute;inset:0}
+.psm-bridge .cable{fill:none;stroke:#057E68;stroke-width:2;stroke-linecap:round}
+.psm-bridge.psm-bb{transition:background-color .7s cubic-bezier(.65,0,.25,1) .1s}
+.psm-bridge.psm-bb.dark{background-color:#2A2A2A}
+.psm-bridge.psm-bb .psm-f rect,.psm-bridge.psm-bb .psm-f ellipse,.psm-bridge.psm-bb .psm-f .pin{transition:stroke .6s ease .2s,fill .6s ease .2s}
+.psm-bridge.psm-bb.dark .psm-f rect{stroke:rgba(255,255,255,.55);fill:rgba(255,255,255,0)}
+.psm-bridge.psm-bb.dark .psm-f ellipse{stroke:rgba(255,255,255,.28)}
+.psm-bridge.psm-bb.play.dark .psm-f .pin{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,.5)}
+.psm-bridge.psm-bb.play.dark .psm-f .pin.up{fill:#FFFFFF;stroke:#FFFFFF}
+
+@media (prefers-reduced-motion:reduce){.psm *,.psm-back,.psm-nb{animation:none!important;transition:none!important}
+  .psm-ev .car,.psm-adx .drop,.psm-sah .flag{transform:none;opacity:1}.psm-sah .mask{display:none}.psm-bb .pin.up{fill:var(--a);transform:none}.psm-ev .bulb,.psm-ev .halo{fill:var(--a)}}
+
+.psm-c.rest,.psm-c.rest *{transition:none!important}
+.psm-near #totop,.psm-near .skimfab{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .3s ease,visibility 0s .3s!important}
+.psm-h,.psm-n,.psm-c h3,.psm-hon{text-wrap:balance}
+/* the case study's bar goes solid over the site's own section, so nothing shows through it */
+.psm-near nav.nav{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}

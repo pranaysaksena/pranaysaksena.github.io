@@ -1,0 +1,38 @@
+/* Shared by Home and About: fonts, colours, spacing and the navigation row. */
+@font-face{font-family:"Fraunces";src:url(../fonts/fraunces-latin-full-normal.woff2) format("woff2-variations"),url(../fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(../fonts/fraunces-latin-full-italic.woff2) format("woff2-variations"),url(../fonts/fraunces-latin-full-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"General Sans";src:url(../fonts/gs-b03745ee5c.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"General Sans";src:url(../fonts/gs-90d6eedb55.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light;--ground:#E9E6DF;--ink:#1E2422;--grey:#6A706C;--faint:#9A9E99;--water:#2F6F69;--ease:cubic-bezier(.22,.8,.24,1);--gut:clamp(22px,6vw,72px);--edge:max(var(--gut),calc(50% - 560px));--bar:64px}
+@media (max-width:640px){:root{--bar:56px}}
+@media (max-height:480px){:root{--bar:48px}}
+html{scroll-padding-top:calc(var(--bar) + 16px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--ink)}
+body{font:400 17px/1.6 "General Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{position:fixed;inset:0 0 auto 0;height:var(--bar);display:flex;justify-content:space-between;align-items:center;padding:0 var(--edge);z-index:60;background:var(--ground)}
+/* once the page moves beneath it, the row lifts: a hairline and a soft shadow */
+.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s var(--ease);box-shadow:0 1px 0 rgba(30,36,34,.12),0 6px 20px rgba(30,36,34,.07)}
+.top.up::after{opacity:1}
+.top .nm{font-weight:500;font-size:15px;text-decoration:none;letter-spacing:.01em}
+.top nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:#F6F4F0;box-shadow:inset 0 0 0 1px rgba(30,36,34,.14)}
+.top nav a{display:inline-flex;align-items:center;gap:8px;min-height:38px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);padding:0 18px;border-radius:999px;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+@media (hover:hover){.top nav a:hover{background:rgba(30,36,34,.08)}}
+.top nav a.cv{background:var(--ink);color:var(--ground)}
+@media (hover:hover){.top nav a.cv:hover{background:var(--water)}}
+.top nav a svg{width:15px;height:15px}
+.top a:focus-visible{outline:2px solid var(--water);outline-offset:3px}
+.top .nm{display:inline-flex;align-items:center;gap:10px}
+.top .nm i{width:9px;height:9px;border-radius:50%;background:var(--water);box-shadow:0 0 0 4px color-mix(in srgb,var(--water) 14%,transparent)}
+@media (max-width:640px){.top nav a{padding:0 13px;font-size:14px}.top nav a svg,.top .nm b span{display:none}}
+@media (max-height:480px){.top nav{padding:3px}.top nav a{min-height:34px}}
+
+/* the place you are in: one at a time; Résumé is an action, so never lit */
+.top nav a[aria-current]{background:#E2DED4}
+/* phones: four places share the whole row; the name steps aside, "Home" does its job */
+@media (max-width:640px){.top nav{gap:0}.top nav a{padding:0 9px;font-size:14px}}
+@media (max-width:520px){.top .nm{display:none}.top nav{flex:1}.top nav a{flex:1;justify-content:center;padding:0;font-size:15px}}
+@media (max-width:356px){.top nav a{font-size:14px}.top nav a.cv{padding:0 9px;flex:none}}

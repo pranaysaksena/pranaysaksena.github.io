@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../shared/fold.js"></script>
+<script src="../shared/stage.js"></script>
+<script>/* every load starts at the top */
+try{history.scrollRestoration='manual';}catch(e){}
+(function(){var on=true,t0=0,off=function(){on=false;};
+['wheel','touchstart','pointerdown','keydown'].forEach(function(k){addEventListener(k,off,{once:true,passive:true,capture:true});});
+(function up(){if(!on)return;if(scrollY)scrollTo({top:0,behavior:'instant'});if(document.readyState==='complete'&&!t0)t0=Date.now();if(!t0||Date.now()-t0<500)requestAnimationFrame(up);})();})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Pranay Saksena</title>
+<!-- details -->
+<link rel="canonical" href="https://pranaysaksena.github.io/about/">
+<meta name="description" content="Pranay Saksena, Product Designer in Mumbai: experience, recognition, education and certifications.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Pranay Saksena"><meta property="og:url" content="https://pranaysaksena.github.io/about/">
+<meta property="og:title" content="About · Pranay Saksena"><meta property="og:description" content="Pranay Saksena, Product Designer in Mumbai: experience, recognition, education and certifications.">
+<meta property="og:image" content="https://pranaysaksena.github.io/previews/about.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="icon" href="../icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icon-180.png">
+<script>/* visitor counter (GoatCounter, no cookies): only on the real site */if(location.hostname==='pranaysaksena.github.io'){var gc=document.createElement('script');gc.async=true;gc.src='https://gc.zgo.at/count.js';gc.dataset.goatcounter='https://pranaysaksena.goatcounter.com/count';document.head.appendChild(gc);}</script>
+<!-- /details -->
+<link rel="stylesheet" href="../shared/site.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="../shared/footer.css">
+<style>
+/* opening: two columns that start and end on the same lines. Phones keep the photo and the name side by side. */
+/* the opening takes the room its content needs; it is never squeezed or stretched to fit a screen */
+.open{position:relative;padding:calc(var(--bar) + 48px) var(--edge) 88px;display:grid;grid-template-columns:304px minmax(0,1fr);column-gap:clamp(48px,5vw,76px)}
+.field{position:absolute;inset:0;width:100%;height:100%}.open>div{position:relative}
+.side{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.face{position:relative;min-height:320px;border-radius:18px;overflow:hidden;background:#2b2a27}.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 30%}
+.id{margin-top:20px}.id .big{font-size:32px;line-height:1.1;letter-spacing:-.022em}.id .big br{display:none}.id .job{font-size:18px;line-height:1.4;font-weight:500;color:var(--water);margin-top:5px}.id .t5{font-size:15px;line-height:1.4}
+.words{display:flex;flex-direction:column}.lead,.say{max-width:640px}
+.lead{margin-top:16px;font-size:20px;line-height:1.45;letter-spacing:-.006em;text-wrap:pretty}
+.say{margin-top:16px;display:grid;gap:12px;font-size:16px;line-height:1.65;color:#303835}.say p{text-wrap:pretty}.say i{display:inline-block;font-style:normal;white-space:pre}
+.foot{margin-top:auto;padding-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px 18px}
+.now{display:inline-flex;gap:10px;align-items:center;grid-column:1/3}.now::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--water);box-shadow:0 0 0 4px rgba(47,111,105,.16);margin-left:4px}
+.act{display:flex;align-items:center;gap:0 28px;white-space:nowrap}.act>*{flex:none}
+.cue{width:42px;height:42px;border-radius:50%;border:1px solid rgba(30,36,34,.28);background:var(--paper);color:var(--ink);display:grid;place-items:center;transition:background .3s,color .3s}.cue svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px)}}
+@media (hover:hover){.cue:hover{background:var(--ink);color:var(--ground)}}.cue:focus-visible{outline:2px solid var(--water);outline-offset:3px}
+.sea{position:absolute!important;left:0;right:0;bottom:-14px;height:96px;z-index:2;pointer-events:none;overflow:hidden}.sea svg{display:block;width:100%;height:100%}.sea .boat{pointer-events:auto;cursor:pointer}
+section.s{padding:clamp(52px,8vh,72px) var(--edge)}.paper{background:var(--paper)}
+.pl{white-space:nowrap}.pl i{font-style:normal}
+/* experience: every drawing shares one box, so size and gap are the same in each row */
+.jobs{margin-top:22px}.jobs>li{display:grid;grid-template-columns:292px minmax(0,1fr) 140px;column-gap:34px;padding:26px 0;border-top:1px solid var(--line);align-items:start}.jobs>li:last-child{padding-bottom:0}
+.who{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px}.who img{display:block;width:44px;height:44px;border-radius:10px;margin-top:3px}.jobs .dr{align-self:center}
+/* recognitions: words first, the photograph under them. Two equal columns. */
+.win{margin-top:22px;padding-top:26px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;column-gap:clamp(28px,3.2vw,44px)}.win>li{display:grid;grid-row:1/4;grid-template-rows:subgrid;align-content:start}
+.win img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin-top:18px}.cap{margin-top:9px}
+.row{display:grid;grid-template-columns:292px minmax(0,1fr);column-gap:34px;align-items:start}.row+.row{margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
+.cert li{display:flex;justify-content:space-between;gap:24px;align-items:baseline}.cert li+li{margin-top:16px}.cert b{flex:none;font-weight:500;color:var(--ink);white-space:nowrap}
+@media (max-width:1000px){
+.open{grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:36px}.id .big{font-size:29px}.lead{font-size:19px}.act{gap:0 20px}
+.jobs>li{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:30px;row-gap:18px}.jobs .pts{grid-column:2;grid-row:1/3}.jobs .dr{width:148px;margin-left:58px;align-self:start}
+.row{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:30px}}
+@media (max-width:860px){
+.open{display:flex;flex-direction:column;padding:calc(var(--bar) + 28px) var(--gut) 0}.words{display:contents}
+.side{order:1;grid-template-columns:clamp(124px,32vw,230px) minmax(0,1fr);grid-template-rows:none;column-gap:clamp(18px,4.5vw,28px);align-items:stretch}.face{min-height:0;aspect-ratio:.92;border-radius:16px}
+.id{margin:0;display:flex;flex-direction:column;justify-content:flex-end}.id .big{font-size:clamp(31px,8.8vw,50px);line-height:1.02}.id .big br{display:inline}.id .job{font-size:17px;margin-top:8px}
+.words>*{position:relative}.t0{order:2;margin-top:34px}.lead{order:3;margin-top:14px;max-width:none}.foot{order:5;margin-top:0;padding-top:24px;gap:18px}.now{grid-column:1}.act{grid-column:1/3;grid-row:2;gap:0 20px}.cue{grid-column:2;grid-row:1}
+.say{order:4;max-width:none}.sea{order:6;position:relative!important;bottom:auto;margin:14px calc(var(--gut)*-1) 0;height:84px;flex:none}
+.jobs>li{grid-template-columns:minmax(0,1fr) clamp(88px,17vw,140px);column-gap:14px}.jobs .dr{grid-column:2;grid-row:1;width:100%;margin:4px 0 0}.jobs .pts{grid-column:1/3;grid-row:2}.jobs .pl{display:block}.jobs .pl i{display:none}
+.row{grid-template-columns:1fr;row-gap:16px}.row+.row{margin-top:36px;padding-top:36px}}
+@media (max-width:520px){.win{grid-template-columns:1fr;grid-template-rows:none;row-gap:36px}.win>li{grid-row:auto;grid-template-rows:none}
+}
+@media (max-width:400px){.act{gap:0 11px}.act .btn{padding:0 15px}.act .btn svg{display:none}.lead{font-size:18px;line-height:1.42}}
+@media (max-width:356px){.act{flex-wrap:wrap;gap:16px 18px}}
+</style>
+</head>
+<body>
+<header class="top" id="bar"><a class="nm" href="../index.html" aria-label="Pranay Saksena, home"><i></i><b>Pranay<span> Saksena</span></b></a><nav aria-label="Main"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="#" aria-current="page" data-here>About</a><a class="cv" href="../resume/Pranay_Saksena_Resume.pdf" download="Pranay_Saksena_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Résumé</a></nav></header>
+<main>
+<section class="open"><canvas class="field" aria-hidden="true"></canvas>
+<div class="side"><div class="face"><img src="img/pranay.webp" width="950" height="950" alt="Pranay Saksena, smiling"></div><div class="id" data-still><p class="fr big">Pranay<br> Saksena</p><p class="job">Product Designer</p><p class="t5">Mumbai, India</p></div></div>
+<div class="words"><h1 class="fr t0" data-still>Hi, I'm <em>Pranay.</em></h1>
+<p class="fr lead" data-still>I'm a product designer in Mumbai. I like getting to know worlds I've never been part of, and designing things that feel like they always belonged&nbsp;there.</p>
+<div class="say" data-still><p>From mobile games and social audio to customised gifting, my work keeps changing worlds. I've designed for EV drivers, children learning Braille and pilgrims in the mountains. My degree was called Humanising Technology, which is still the simplest description of what I try to&nbsp;do.</p>
+<p>Outside work, I sing, solve puzzles and explore simple paper craft. If you ever hear <span id="hum">soft humming</span> in a silent room, it's probably&nbsp;me.</p></div>
+<div class="foot" data-still><p class="now t3">Open to full-time roles</p><div class="act"><a class="btn" href="../resume/Pranay_Saksena_Resume.pdf" download="Pranay_Saksena_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download résumé</a><a class="ql t3" href="https://www.linkedin.com/in/pranay-saksena" target="_blank" rel="noopener">LinkedIn</a><button type="button" class="cpy" data-copy="pranay.saksena@gmail.com" aria-label="Copy email address, pranay.saksena@gmail.com" title="Copy pranay.saksena@gmail.com"><span class="tx"><span class="ad"><span class="lg">pranay.saksena@gmail.com</span><span class="sm">Email</span></span><span class="ok" aria-hidden="true">Copied</span></span><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg><span class="say-ok" role="status"></span></button></div><a class="cue" href="#experience" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></div></div>
+<div class="sea" aria-hidden="true"><svg><path class="land" fill="#F5F3EE"/><path class="line" fill="none" stroke="#2F6F69" stroke-width="1.3"/><g class="boat" fill="#F5F3EE" stroke="#1E2422" stroke-opacity=".72" stroke-width="1.2" stroke-linejoin="round"><path d="M-15 -11L0 -37L15 -11Z"/><path d="M0 -37V-10" fill="none" stroke-opacity=".35"/><path d="M-35 -17L-15 -11L0 -9L15 -11L35 -17L20 5H-20Z"/><path d="M-15 -11L-20 5M15 -11L20 5" fill="none" stroke-opacity=".3"/></g></svg></div></section>
+<section class="s paper exp" id="experience"><h2 class="fr t1">Experience</h2><ul class="jobs"><li><div class="who"><img src="logos/arre.png" width="44" height="44" alt=""><div><h3 class="fr t2">Arré Voice</h3><p class="t3 role">Product Design Intern</p><p class="t5"><b>Oct – Dec 2025</b> <span class="pl"><i>&nbsp;·&nbsp; </i>Mumbai</span></p></div></div><ul class="pts t4"><li>Led a strategic redesign of the home feed, using research and AI&#8209;supported evaluation.</li><li>Owned the Voicepods feature, guiding iterations through feature health reviews.</li><li>Conducted a platform-wide UX audit, identifying usability and consistency gaps.</li></ul><div class="dr voice" data-dr="voice" style="--a:#B9553D" aria-hidden="true"><svg viewBox="8 4 164 76"><path class="l" d="M24 6H156a16 16 0 0 1 16 16V46a16 16 0 0 1-16 16H54L38 78V62H24A16 16 0 0 1 8 46V22A16 16 0 0 1 24 6Z"/><rect class="b" style="--i:0" x="28.5" y="31.0" width="3" height="6" rx="1.5"/><rect class="b" style="--i:1" x="36.5" y="28.0" width="3" height="12" rx="1.5"/><rect class="b" style="--i:2" x="44.5" y="24.0" width="3" height="20" rx="1.5"/><rect class="b" style="--i:3" x="52.5" y="19.0" width="3" height="30" rx="1.5"/><rect class="b" style="--i:4" x="60.5" y="25.0" width="3" height="18" rx="1.5"/><rect class="b" style="--i:5" x="68.5" y="17.0" width="3" height="34" rx="1.5"/><rect class="b" style="--i:6" x="76.5" y="13.0" width="3" height="42" rx="1.5"/><rect class="b" style="--i:7" x="84.5" y="21.0" width="3" height="26" rx="1.5"/><rect class="b" style="--i:8" x="92.5" y="16.0" width="3" height="36" rx="1.5"/><rect class="b" style="--i:9" x="100.5" y="23.0" width="3" height="22" rx="1.5"/><rect class="b" style="--i:10" x="108.5" y="14.0" width="3" height="40" rx="1.5"/><rect class="b" style="--i:11" x="116.5" y="20.0" width="3" height="28" rx="1.5"/><rect class="b" style="--i:12" x="124.5" y="27.0" width="3" height="14" rx="1.5"/><rect class="b" style="--i:13" x="132.5" y="22.0" width="3" height="24" rx="1.5"/><rect class="b" style="--i:14" x="140.5" y="26.0" width="3" height="16" rx="1.5"/><rect class="b" style="--i:15" x="148.5" y="30.0" width="3" height="8" rx="1.5"/></svg></div></li><li><div class="who"><img src="logos/ps.png" width="44" height="44" alt=""><div><h3 class="fr t2">PlaySimple Games</h3><p class="t3 role">Trainee User Experience Designer</p><p class="t5"><b>Nov 2024 – Jul 2025</b> <span class="pl"><i>&nbsp;·&nbsp; </i>Bengaluru</span></p></div></div><ul class="pts t4"><li>Led UX design for Word Roll, focusing on flows, mechanics and interaction logic.</li><li>Shaped how two new ad formats earn revenue while keeping players in the game.</li><li>Designed the IQ Boost streaks feature, shaping engagement and player consistency.</li><li>Reworked onboarding to improve early engagement and learnability.</li><li>Set up a repeatable UX handoff system that aligns teams and outlasts staff changes.</li></ul><div class="dr streak" data-dr="streak" style="--a:#5B3FD0" aria-hidden="true"><svg viewBox="8 4 164 76"><rect class="l w" style="--i:0" x="8.6" y="6" width="38" height="38" rx="8"/><rect class="l w" style="--i:1" x="50.2" y="6" width="38" height="38" rx="8"/><rect class="l w" style="--i:2" x="91.8" y="6" width="38" height="38" rx="8"/><rect class="l w" style="--i:3" x="133.4" y="6" width="38" height="38" rx="8"/><path class="q" d="M16 70H164"/><circle cx="16.0" cy="70" r="7.4" fill="#F5F3EE" stroke="#1E2422" stroke-opacity=".34"/><circle class="f d" style="--i:0" cx="16.0" cy="70" r="8"/><circle cx="40.7" cy="70" r="7.4" fill="#F5F3EE" stroke="#1E2422" stroke-opacity=".34"/><circle class="f d" style="--i:1" cx="40.7" cy="70" r="8"/><circle cx="65.3" cy="70" r="7.4" fill="#F5F3EE" stroke="#1E2422" stroke-opacity=".34"/><circle class="f d" style="--i:2" cx="65.3" cy="70" r="8"/><circle cx="90.0" cy="70" r="7.4" fill="#F5F3EE" stroke="#1E2422" stroke-opacity=".34"/><circle class="f d" style="--i:3" cx="90.0" cy="70" r="8"/><circle cx="114.7" cy="70" r="7.4" fill="#F5F3EE" stroke="#1E2422" stroke-opacity=".34"/><circle class="f d" style="--i:4" cx="114.7" cy="70" r="8"/><circle cx="139.4" cy="70" r="7.4" fill="#F5F3EE" stroke="#1E2422" stroke-opacity=".34"/><circle class="f d" style="--i:5" cx="139.4" cy="70" r="8"/><circle cx="164.0" cy="70" r="7.4" fill="#F5F3EE" stroke="#1E2422" stroke-opacity=".34"/><circle class="f d" style="--i:6" cx="164.0" cy="70" r="8"/></svg></div></li><li><div class="who"><img src="logos/candyd.png" width="44" height="44" alt=""><div><h3 class="fr t2">Candyd</h3><p class="t3 role">UI/UX Designer, Freelance</p><p class="t5"><b>Jul – Aug 2024</b> <span class="pl"><i>&nbsp;·&nbsp; </i>Mumbai</span></p></div></div><ul class="pts t4"><li>Redesigned the website, expressing customised gifting via a cohesive digital experience.</li><li>Shaped product and service strategy by aligning design with business goals.</li><li>Designed a customisation tool enabling a seamless selection-to-personalisation flow.</li></ul><div class="dr gift" data-dr="gift" style="--a:#A3741C" aria-hidden="true"><svg viewBox="8 4 164 76"><path class="q" d="M8 78H172"/><path class="l" d="M52 40V78H128V40M45 26H135V40H45Z"/><path class="c p" pathLength="1" style="--t:.6s;--w:.1s" d="M90 78V26"/><path class="c p" pathLength="1" style="--t:.8s;--w:.7s" d="M90 26C74 24 62 18 66 10C71 2 88 11 90 26"/><path class="c p" pathLength="1" style="--t:.8s;--w:1s" d="M90 26C106 24 118 18 114 10C109 2 92 11 90 26"/><path class="l o" style="--w:1.7s" d="M128 60H138L144 53H168V67H144L138 60"/></svg></div></li></ul></section>
+<section class="s"><h2 class="fr t1">Recognitions</h2><ul class="win">
+<li><div><h3 class="fr t2">Silver Prize</h3><p class="t3">Taiwan International Student Design Competition, Product&nbsp;Design</p><p class="t5"><b>Dec 2025</b> &nbsp;·&nbsp; Team of&nbsp;2</p></div><p class="t4" style="margin-top:8px">Braille Beads, chosen from 16,329 entries across 73&nbsp;countries and&nbsp;regions.</p><figure style="margin:0"><img src="img/tisdc.jpg" width="1400" height="933" alt="Pranay Saksena, Aayush Bhogle and five jury members making finger hearts in front of the project posters"><figcaption class="t5 cap">Aayush Bhogle and I, surrounded by the jury in&nbsp;Taipei.</figcaption></figure></li>
+<li><div><h3 class="fr t2">First Prize</h3><p class="t3">India Finland Hackathon</p><p class="t5"><b>Nov 2023</b> &nbsp;·&nbsp; Team of&nbsp;3</p></div><p class="t4" style="margin-top:8px">Reflect, a keyboard plugin for conscious&nbsp;texting.</p><figure style="margin:0"><img src="img/ifh.webp" width="1280" height="853" alt="A group on stage holding the India Finland Hackathon trophy and certificates"><figcaption class="t5 cap">Trophy in hand at the MET Institute of&nbsp;Management.</figcaption></figure></li></ul></section>
+<section class="s paper"><div class="row"><h2 class="fr t1">Education</h2><ul class="cert"><li><div><h3 class="fr t2">NMIMS School of Design</h3><p class="t3">B.Des, Humanising Technology</p><p class="t5">Mumbai</p></div><b class="t5">Aug 2025</b></li></ul></div>
+<div class="row"><h2 class="fr t1">Certifications</h2><ul class="cert"><li><div><h3 class="t3">AI for Business Leaders</h3><p class="t5">Outskill</p></div><b class="t5">Jun 2026</b></li><li><div><h3 class="t3">Service Design: How to Design Integrated Service&nbsp;Experiences</h3><p class="t5">Interaction Design Foundation (IxDF)</p></div><b class="t5">Feb 2026</b></li></ul></div></section>
+</main>
+<!-- shared site footer: one source, site_build/footer.html -->
+<div class="psf" role="contentinfo">
+  <div class="psf-in">
+    <div class="psf-main">
+      <p class="psf-hi">Say <i>hi</i> back.</p>
+      <div class="psf-mail"><button type="button" class="cpy" data-copy="pranay.saksena@gmail.com" aria-label="Copy email address, pranay.saksena@gmail.com" title="Copy pranay.saksena@gmail.com"><span class="tx"><span class="ad">pranay.saksena@gmail.com</span><span class="ok" aria-hidden="true">Copied</span></span><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg><span class="say-ok" role="status"></span></button></div>
+      <ul class="psf-links">
+        <li><a href="https://www.linkedin.com/in/pranay-saksena" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.behance.net/pranaysaksena" target="_blank" rel="noopener">Behance</a></li>
+        <li><a href="../resume/Pranay_Saksena_Resume.pdf" download="Pranay_Saksena_Resume.pdf">Résumé</a></li>
+      </ul>
+    </div>
+    <div class="psf-end"><span>Pranay Saksena · Product Designer, Mumbai</span></div>
+  </div>
+</div>
+<!-- /footer -->
+
+<script src="water.js"></script><script>
+{const bar=document.getElementById('bar'),up=()=>bar.classList.toggle('up',scrollY>6);up();addEventListener('scroll',up,{passive:true});
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+document.querySelector('[data-here]').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// soft humming
+const h=document.getElementById('hum');h.innerHTML=h.textContent.split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ');
+const wave=()=>h.querySelectorAll('i').forEach((e,i)=>e.animate([{transform:'none'},{transform:'translateY(-.13em)'},{transform:'translateY(.07em)'},{transform:'none'}],{duration:1200,delay:i*75,easing:'ease-in-out'}));
+// the paper boat keeps crossing the line between the opening and the page below, and the line gives way under it.
+// It rests while it is off screen or the tab is hidden; a tap on the boat stops it, another lets it go.
+const sea=document.querySelector('.sea'),S=sea.querySelector('svg'),land=S.querySelector('.land'),line=S.querySelector('.line'),boat=S.querySelector('.boat');
+let bx=sea.clientWidth*(rm?.8:.12),tick=0,last=0,seen=true,held=rm,raf=0;
+const put=()=>{const W=sea.clientWidth,H=sea.clientHeight+14,y0=H===110?82:H-28,k=rm?0:Math.max(0,Math.min(1,(bx+50)/140,(W+55-bx)/150));
+  const y=x=>{const d=x-bx;return y0+(d<0?Math.sin(d/16+tick*2.6)*3.6*k*Math.exp(d/190)*(1-Math.exp(d/22)):0)+1.6*Math.exp(-d*d/900)};
+  let p='';for(let x=0;x<=W+6;x+=6)p+=(x?'L':'M')+x+' '+y(x).toFixed(2);line.setAttribute('d',p);land.setAttribute('d',p+`V${H}H0Z`);
+  boat.setAttribute('transform',`translate(${bx.toFixed(1)} ${(y0-3+Math.sin(tick*1.9)*1.1*k).toFixed(2)}) rotate(${(Math.sin(tick*1.5)*3*k).toFixed(2)})`)};
+const go=n=>{raf=0;if(!seen||held||document.hidden)return;const dt=Math.min(.05,(n-last)/1000);last=n;tick+=dt;const W=sea.clientWidth;bx+=dt*(24+W*.015);if(bx>W+50)bx=-50;put();raf=requestAnimationFrame(go)},wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(go)}};
+put();wake();addEventListener('resize',put);document.addEventListener('visibilitychange',wake);
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;wake()}).observe(sea);
+boat.addEventListener('click',()=>{if(!rm){held=!held;wake()}});
+// one queue for every drawing. Under 641 px the drawings are too small for their movement to read, so they simply stand finished.
+const small=innerWidth<=640;if(small)document.querySelectorAll('.dr').forEach(e=>e.classList.add('play','rest'));
+PS.stage('about',[{id:'hum',kind:'hum',el:h,art:h,same:true,tap:true,before:()=>{wave();return -1300}},...(small?[]:[...document.querySelectorAll('.dr')]).map((e,i)=>({id:'dr'+i,kind:e.dataset.dr,el:e,art:e,tap:true}))],()=>bar.offsetHeight);
+document.querySelector('.cue').addEventListener('click',e=>{e.preventDefault();/* past the line, so the boat leaves the screen whole */const y=line.getBoundingClientRect().bottom+scrollY+8-bar.offsetHeight;scrollTo({top:y,behavior:rm?'auto':'smooth'})});
+}
+</script><script src="../shared/footer.js"></script>
+</body></html>

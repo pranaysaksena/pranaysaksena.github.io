@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- shown by GitHub Pages for any address that doesn't exist, at any depth: so every path here starts at the root -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found · Pranay Saksena</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/shared/site.css">
+<style>
+.lost{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--bar) + 40px) var(--edge) 170px}
+.field{position:absolute;inset:0;width:100%;height:100%}.lost>div{position:relative;width:fit-content;max-width:100%}.lost::after{content:"";position:absolute;inset:auto 0 0;height:40px;background:#F5F3EE}
+h1{font:340 clamp(38px,6vw,68px)/1.06 Fraunces,serif;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.lost p{font-size:19px;line-height:1.5;margin:0 0 30px;color:#4d5451;max-width:34ch}
+.go{display:flex;gap:10px;flex-wrap:wrap}.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none;background:var(--ink);color:var(--ground);transition:background .3s var(--ease)}
+.go a+a{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(30,36,34,.4)}.go a:focus-visible{outline:2px solid var(--water);outline-offset:3px}
+@media (hover:hover){.go a:hover{background:var(--water);color:#fff}}
+.lost .sea{position:absolute;z-index:1;left:0;right:0;bottom:26px;height:96px;width:auto;max-width:none;overflow:hidden}.sea svg{display:block;width:100%;height:100%}.sea .boat{cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top" id="bar"><a class="nm" href="/" aria-label="Pranay Saksena, home"><i></i><b>Pranay<span> Saksena</span></b></a><nav aria-label="Main"><a href="/">Home</a><a href="/#work">Work</a><a href="/about/">About</a><a class="cv" href="/resume/Pranay_Saksena_Resume.pdf" download="Pranay_Saksena_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Résumé</a></nav></header>
+<main class="lost"><canvas class="field" aria-hidden="true"></canvas>
+<div data-still><h1>This page isn't here.</h1><p>The link may be old or mistyped.</p><div class="go"><a href="/">Back to Home</a><a href="/#work">See my work</a></div></div>
+<div class="sea" aria-hidden="true"><svg><path class="land" fill="#F5F3EE"/><path class="line" fill="none" stroke="#2F6F69" stroke-width="1.3"/><g class="boat" fill="#F5F3EE" stroke="#1E2422" stroke-opacity=".72" stroke-width="1.2" stroke-linejoin="round"><path d="M-15 -11L0 -37L15 -11Z"/><path d="M0 -37V-10" fill="none" stroke-opacity=".35"/><path d="M-35 -17L-15 -11L0 -9L15 -11L35 -17L20 5H-20Z"/><path d="M-15 -11L-20 5M15 -11L20 5" fill="none" stroke-opacity=".3"/></g></svg></div>
+</main>
+<script src="/about/water.js"></script>
+<script>
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the paper boat keeps crossing the line between the opening and the page below, and the line gives way under it.
+// It rests while it is off screen or the tab is hidden; a tap on the boat stops it, another lets it go.
+const sea=document.querySelector('.sea'),S=sea.querySelector('svg'),land=S.querySelector('.land'),line=S.querySelector('.line'),boat=S.querySelector('.boat');
+let bx=sea.clientWidth*(rm?.8:.12),tick=0,last=0,seen=true,held=rm,raf=0;
+const put=()=>{const W=sea.clientWidth,H=sea.clientHeight+14,y0=H===110?82:H-28,k=rm?0:Math.max(0,Math.min(1,(bx+50)/140,(W+55-bx)/150));
+  const y=x=>{const d=x-bx;return y0+(d<0?Math.sin(d/16+tick*2.6)*3.6*k*Math.exp(d/190)*(1-Math.exp(d/22)):0)+1.6*Math.exp(-d*d/900)};
+  let p='';for(let x=0;x<=W+6;x+=6)p+=(x?'L':'M')+x+' '+y(x).toFixed(2);line.setAttribute('d',p);land.setAttribute('d',p+`V${H}H0Z`);
+  boat.setAttribute('transform',`translate(${bx.toFixed(1)} ${(y0-3+Math.sin(tick*1.9)*1.1*k).toFixed(2)}) rotate(${(Math.sin(tick*1.5)*3*k).toFixed(2)})`)};
+const go=n=>{raf=0;if(!seen||held||document.hidden)return;const dt=Math.min(.05,(n-last)/1000);last=n;tick+=dt;const W=sea.clientWidth;bx+=dt*(24+W*.015);if(bx>W+50)bx=-50;put();raf=requestAnimationFrame(go)},wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(go)}};
+put();wake();addEventListener('resize',put);document.addEventListener('visibilitychange',wake);
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;wake()}).observe(sea);
+boat.addEventListener('click',()=>{if(!rm){held=!held;wake()}});
+</script>
+</body>
+</html>
