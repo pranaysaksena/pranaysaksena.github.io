@@ -1,0 +1,75 @@
+/* Braille Beads: the bridge from the website (cover, facts, spaces between sections, end). 26 Dec 2026. */
+header#top.hero.day{display:block;min-height:100vh;min-height:100svh;height:100vh;height:100svh;background:#F3F3F0;color:#1E2422;--u:1;--v:1;overflow:hidden}
+header#top.hero.day::after{display:none}
+#top.day .art{position:absolute;inset:0;overflow:hidden}#top.day .art svg{position:absolute;inset:0;display:block}
+#top.day .tx{position:absolute;z-index:3;left:max(24px,calc((100% - 974px)/2));right:24px;top:calc(100px*var(--v));pointer-events:none}#top.day .tx a{pointer-events:auto}
+#top.day h1{margin:0 0 0 -2px;max-width:none;font:520 calc(62px*var(--u))/1.1 "PSM Fraunces",Fraunces,Georgia,serif;font-optical-sizing:none;font-variation-settings:"opsz" 60,"SOFT" 100;letter-spacing:-.018em;color:#6E7477}
+#top.day h1 em{display:block;font-style:normal;color:#1E2224;background:none;-webkit-text-fill-color:currentColor;animation:none!important;padding:0;margin:0}
+#top.day h1 .t3{display:block;color:inherit;font:inherit;letter-spacing:inherit}
+#top.day .sub{margin:16px 0 0;max-width:600px;font:400 18px/1.5 "General Sans",Helvetica,Arial,sans-serif;color:#3E4744;text-wrap:balance}#top.day .sub span{white-space:nowrap}
+#top.day .ctas{margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px;width:fit-content}
+#top.day .ctas .btn{height:44px;margin:0;background:#fff!important;border:1.5px solid rgba(30,36,34,.35)!important;color:#1E2422!important}#top.day .ctas .btn:hover{border-color:#1E2422!important}
+#top.day .psm-back{background:#fff;color:#1E2422;border:1.5px solid rgba(30,36,34,.3);z-index:5}
+@media(min-width:700px){#top.day .psm-back{left:max(24px,calc((100% - 974px)/2));margin-left:0}}
+#top.day .cue{position:absolute;z-index:4;right:max(24px,calc((100% - 974px)/2));bottom:22px;margin:0;color:#FFFDF8;border:1.5px solid rgba(255,253,248,.6);background:none}
+#top.day .seal{position:absolute;inset:auto;z-index:3;border:0;background:none;filter:none;margin:0;border-radius:50%}#top.day .seal svg{display:block;width:100%;height:100%;overflow:visible}
+@media(max-width:699px){#top.day .tx{left:20px;right:20px;top:88px}#top.day h1{font-size:min(36px,calc((100vw - 40px)/9.7))}#top.day .sub{margin-top:14px;font-size:16px;text-wrap:pretty}#top.day .ctas{margin-top:18px;gap:8px}#top.day .ctas .btn{padding-left:13px;padding-right:13px;font-size:14px}#top.day .cue{right:20px}}
+@media(max-width:699px){#top.day .psm-back{left:20px;margin-left:0}}
+@media(max-width:379px){#top.day .ctas{gap:7px}#top.day .ctas .btn{padding-left:10px;padding-right:10px;font-size:13px;gap:5px}#top.day .ctas .btn .ic{width:14px;height:14px}}
+/* a phone held sideways: the cover is taller than the screen, so the loop stays whole */
+@media(min-width:560px) and (max-height:539px){header#top.hero.day{height:540px;min-height:540px}}
+@media(max-width:699px) and (max-height:720px){#top.day .tx{top:78px}#top.day .sub{margin-top:10px;line-height:1.42}#top.day .ctas{margin-top:14px}}
+#top.day .leave{position:absolute;inset:0;z-index:9;background:#1F1F1F;clip-path:circle(0 at 50% 50%);pointer-events:none}
+/* facts */
+#glance .glance{align-items:stretch}
+#glance .nums div:nth-child(3),#glance .nums div:nth-child(4){border-bottom-width:1px}
+@media(min-width:861px){#glance .nums>div{padding:10.7px 20px}}
+#glance .ctx{margin-top:40px}
+#glance .ctx .std{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 40px;margin-top:12px}#glance .ctx .rows{display:grid}
+/* phones and tablets: Team beside Mentors, and Duration across the same two columns. Without mentors, Team sits beside Duration */
+@media(max-width:860px){#glance .ctx .std{grid-template-columns:1fr}#glance .ctx .rows:first-child>div:last-child{border-bottom:0}
+#glance .ctx .rows+.rows{grid-template-columns:1fr 1fr}#glance .ctx .rows+.rows>div:first-child{padding-right:12px}#glance .ctx .rows+.rows>div:nth-child(3){grid-column:1/-1;grid-template-columns:110px calc(50% - 16px) 1fr}#glance .ctx .rows+.rows>div:nth-child(3) p{display:contents}#glance .ctx .rows+.rows>div:nth-child(3) p i{font-size:16px;line-height:1.5}#glance .ctx .rows+.rows>div:nth-child(3) br{display:none}
+#glance .ctx .rows+.rows>div:first-child:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.12)}}
+@media(max-width:640px){#glance .ctx .rows+.rows>div{grid-template-columns:1fr;gap:4px;align-content:start}#glance .ctx .rows+.rows>div:nth-child(3){grid-template-columns:1fr}#glance .ctx .rows+.rows>div:nth-child(3) p{display:grid;grid-template-columns:1fr 1fr}}
+#glance .ctx a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}#glance .ctx a:hover{text-decoration-color:currentColor}#glance .ctx i{font-style:normal;white-space:nowrap}
+/* spaces between sections, and the end: the dice stand on the next section's edge, so their shadows may fall over it */
+.gapc{position:relative;z-index:2;height:190px;margin-top:-70px;pointer-events:none}.gapc svg{position:absolute;left:0;top:0;display:block}
+#glance .nums div:last-child b{letter-spacing:-.03em}
+/* a little more air between the dice and the next section's title */
+.gapc+section .phase-band .wrap{padding-top:44px}@media(max-width:600px){.gapc+section .phase-band .wrap{padding-top:40px}}
+/* the bar now also shows over the dark facts section: its hints keep an edge there */
+.scrub-hint,.scrub-tip{box-shadow:0 0 0 1px rgba(255,255,255,.28)}.scrub-hint:before{box-shadow:-1px -1px 0 0 rgba(255,255,255,.28)}
+/* the narrowest phones: nothing pushes the page sideways */
+@media(max-width:430px){#nav .wrap{gap:12px}#navcells .cell{flex:1 1 auto}}
+@media(max-width:350px){#navcells .cell{padding:0 3px;font-size:11.5px}#product .hand .dv span{font-size:11px;letter-spacing:-.04em}}
+/* the bar: between phone and laptop the title steps aside, so the four sections always fit, with air */
+@media(min-width:641px) and (max-width:800px){#nav .brand{display:none}#nav .batt{max-width:none}}
+@media(min-width:1001px){#navcells .cell{padding:0 14px}}
+@media(max-width:350px){#problem .grp .chip{padding:5px 8px;font-size:13px}#system .archrow .btn{padding:0 10px;font-size:13px;gap:6px}}
+/* tablets. The reading stages: from phone size to 760 px each frame grows with its drawing; from 481 px drawing and words sit side by side */
+@media(max-width:760px){.grow .fig{height:auto}.grow .fig svg{display:block;width:100%;max-width:300px;height:auto}}
+@media(min-width:481px) and (max-width:760px){.grow>div{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:24px;padding:16px}.grow .fig{grid-area:1/1/4/2;margin:0}.grow .lbl{grid-area:1/2;margin:14px 0 8px}.grow b{grid-area:2/2}.grow p{grid-area:3/2}}
+/* tablets. The architecture: the wide drawing at full width, never beside the steps */
+@media(min-width:600px) and (max-width:1000px){#sy .sys{grid-template-columns:minmax(0,1fr);gap:16px}#sy .sysd{display:block;border:1.5px solid var(--wl);border-radius:12px;padding:16px}#sy .sysd svg.sy4{display:block}#sy .sysd svg.sy4v{display:none}}
+@media(min-width:761px) and (max-width:1000px){#sy .sysr{padding:18px 22px}#sy .sysr .stp{display:grid}#sy .sys .stp>div,#sy .sys .stp>div:not(.on){grid-area:1/1}#sy .sys .stp>div:not(.on){visibility:hidden}}
+/* tablets. The cover's text starts on the same line as the page below it */
+@media(min-width:481px){#top.day .tx,#top.day .psm-back{left:max(5vw,calc((100% - 974px)/2));right:5vw;margin-left:0}#top.day .psm-back{right:auto}#top.day .cue{right:max(5vw,calc((100% - 974px)/2))}}
+/* tablets. Orientation: the words keep clear of the dots */
+@media(min-width:761px) and (max-width:1000px){.rrow:has(.orient){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px 32px}.orient .pr>div{gap:14px}.orient .pr>div .brl{flex:none}.orient .pr b{font-size:16px;line-height:1.25}}
+/* tablets. User testing: each round's photo stands beside its words */
+@media(min-width:561px) and (max-width:1000px){table.ut tr{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);column-gap:28px}table.ut td{grid-column:2}table.ut td.r{grid-column:1;grid-row:1/9}}
+/* tablets. What stands in the way: three across */
+@media(min-width:601px) and (max-width:760px){.stats7{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stc{grid-row:span 5;grid-template-rows:subgrid;padding:18px 16px}}
+/* tablets. Letter loop: the buttons stand in one row below the beads */
+@media(min-width:761px) and (max-width:1000px){.llrow{grid-template-columns:minmax(0,1fr)}.llrow .ctl{flex-direction:row;align-items:center}}
+/* tablets. The architecture strip: the button keeps its own width */
+@media(min-width:481px) and (max-width:760px){.archrow .btn{width:auto}}
+/* tablets. Game loops: the wide drawing takes the full width, words below */
+@media(min-width:600px) and (max-width:1000px){.tz{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "im" "x" "c";row-gap:16px}.tz .tzd.gl{display:block;max-width:720px;margin:0}.tz .tzp{display:none}}
+@media(min-width:601px) and (max-width:760px){.stc .v8 .dg8,.stc .v8 .dl8{grid-template-columns:repeat(10,6px);grid-auto-rows:6px;gap:3px}.stc .v8 .dl8{grid-template-columns:repeat(15,6px)}}
+/* tablets. Outcomes: the name stands beside its icon, the dots at the card's right end */
+@media(min-width:641px) and (max-width:1000px){.oc .card b{order:1}.oc .card .mk2{order:2}}
+/* tablets. The reading surface: the phone's numbered drawing, with its list beside it */
+@media(min-width:641px) and (max-width:1000px){.surf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;align-items:center}.surf>.room{grid-column:1/-1}.surf .sl{margin:0;font-size:16px}.surf .sl li{margin:10px 0}}
+/* tablets. Labels in the wide drawings never fall under 11 px */
+@media(min-width:761px) and (max-width:1000px){.seven .row text{font-size:16.5px!important}.shape svg.tch.d text.tm{font-size:15px;letter-spacing:.04em}.shape svg.tch.d text.pl{font-size:16px}.shape .one svg.d:not(.tch) text{font-size:15.5px}}

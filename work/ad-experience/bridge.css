@@ -1,0 +1,97 @@
+/* Ad Experience: the bridge from the website (cover, facts, spaces between sections, end). 28 Dec 2026. */
+.hero.day{display:block;background:#F4F3F1;color:#1E2422;--u:1}
+.hero.day::after{display:none}
+.hero.day .art{position:absolute;inset:0;overflow:hidden}.hero.day .art svg{position:absolute;inset:0;display:block}
+.hero.day .tx{position:absolute;z-index:3;left:max(24px,calc((100% - 974px)/2));right:24px;top:calc(108px*var(--v,1))}
+.hero.day h1{margin:0 0 0 -2px;max-width:none;font:520 calc(70px*var(--u))/1.08 "PSM Fraunces",Fraunces,Georgia,serif;font-optical-sizing:none;font-variation-settings:"opsz" 60,"SOFT" 100;letter-spacing:-.018em;color:#1E2422}
+.hero.day h1 em{display:block;font-style:normal;color:#5B3FD0;background:none;-webkit-text-fill-color:currentColor;animation:none!important;padding:0}
+.hero.day .sub{margin:18px 0 0;max-width:470px;font-size:18px;line-height:1.5;color:#3E4744}.hero.day .sub span{white-space:nowrap}
+.hero.day .ctas{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.hero.day .ctas .btn{margin:0;background:#fff!important;border:1.5px solid rgba(30,36,34,.35)!important;color:#1E2422!important}.hero.day .ctas .btn:hover{border-color:#1E2422!important}
+.hero.day .psm-back{background:#fff;color:#1E2422;border:1.5px solid rgba(30,36,34,.3);z-index:5}
+@media(min-width:700px){.hero.day .psm-back{left:max(24px,calc((100% - 974px)/2));margin-left:0}}
+.hero.day .cue{position:absolute;z-index:4;right:max(24px,calc((100% - 974px)/2));bottom:22px;margin:0;color:#1E2422;border:1.5px solid rgba(30,36,34,.35);background:#fff}
+@media(max-width:699px){.hero.day .tx{left:20px;right:20px;top:92px}.hero.day h1{font-size:42px}.hero.day .sub{margin-top:16px;font-size:17px}.hero.day .ctas{margin-top:22px}.hero.day .cue{right:20px}}
+@media(max-width:699px) and (max-height:720px){.hero.day .tx{top:78px}.hero.day h1{font-size:38px}.hero.day .sub{margin-top:12px;font-size:16px}.hero.day .ctas{margin-top:16px;gap:8px}.hero.day .ctas .btn{padding-left:13px;padding-right:13px;font-size:14px}}
+.hero.day .leave{position:absolute;inset:0;z-index:9;background:#5B3FD0;clip-path:circle(0 at 50% 50%);pointer-events:none}
+/* facts */
+#glance .glance{align-items:stretch}
+#glance .nums div:nth-child(3),#glance .nums div:nth-child(4){border-bottom-width:1px}
+@media(min-width:861px){#glance .nums>div{padding:10.7px 20px}}
+#glance .ctx{margin-top:40px}
+#glance .ctx .std{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 40px;margin-top:12px}#glance .ctx .rows{display:grid}
+/* phones and tablets: Team beside Mentors, and Duration across the same two columns. Without mentors, Team sits beside Duration */
+@media(max-width:860px){#glance .ctx .std{grid-template-columns:1fr}#glance .ctx .rows:first-child>div:last-child{border-bottom:0}
+#glance .ctx .rows+.rows{grid-template-columns:1fr 1fr}#glance .ctx .rows+.rows>div:first-child{padding-right:12px}#glance .ctx .rows+.rows>div:nth-child(3){grid-column:1/-1;grid-template-columns:110px calc(50% - 16px) 1fr}#glance .ctx .rows+.rows>div:nth-child(3) p{display:contents}#glance .ctx .rows+.rows>div:nth-child(3) p i{font-size:16px;line-height:1.5}#glance .ctx .rows+.rows>div:nth-child(3) br{display:none}
+#glance .ctx .rows+.rows>div:first-child:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.12)}}
+@media(max-width:640px){#glance .ctx .rows+.rows>div{grid-template-columns:1fr;gap:4px;align-content:start}#glance .ctx .rows+.rows>div:nth-child(3){grid-template-columns:1fr}#glance .ctx .rows+.rows>div:nth-child(3) p{display:grid;grid-template-columns:1fr 1fr}}
+#glance .ctx a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}#glance .ctx a:hover{text-decoration-color:currentColor}#glance .ctx i{font-style:normal;white-space:nowrap}
+/* spaces between sections, and the end */
+.gapc{position:relative;height:190px;margin-top:-70px;overflow:hidden;pointer-events:none}.gapc svg{position:absolute;left:0;top:0;display:block}
+
+/* the narrowest phones: nothing pushes the page sideways */
+@media(max-width:430px){#nav .wrap{gap:12px}#navcells .cell{flex:1 1 auto}}
+@media(max-width:350px){#navcells .cell{padding:0 3px;font-size:11.5px}}
+/* the bar: between phone and laptop the title steps aside, so the four sections always fit, with air */
+@media(min-width:641px) and (max-width:800px){#nav .brand{display:none}#nav .batt{max-width:none}}
+@media(min-width:1001px){#navcells .cell{padding:0 14px}}
+/* tablets. The cover's text starts on the same line as the page below it */
+@media(min-width:481px){.hero.day .tx,.hero.day .psm-back{left:max(5vw,calc((100% - 974px)/2));right:5vw;margin-left:0}.hero.day .psm-back{right:auto}.hero.day .cue{right:max(5vw,calc((100% - 974px)/2))}}
+
+/* cover buttons: one row on every phone */
+.hero.day .sub{text-wrap:balance}.hero.day .ctas .btn .ic{width:17px;height:17px;color:#5B3FD0}.hero.day .ctas .btn:hover{color:#1E2422!important;background:#fff!important}
+@media(max-width:699px){.hero.day .ctas{gap:8px;flex-wrap:nowrap}.hero.day .ctas .btn{padding:0 15px!important;font-size:14px!important;gap:7px;white-space:nowrap}.hero.day .ctas .btn .ic{width:16px;height:16px}}
+@media(max-width:374px){.hero.day .ctas .btn{padding:0 12px!important;gap:6px}}@media(max-width:350px){.hero.day .ctas .btn .ic{display:none}.hero.day .ctas .btn{padding:0 15px!important}}
+/* the bar: no head on its right */
+#nav .nub{display:none}#nav .batt{gap:0}
+@media(max-width:640px){#navcells .cell{padding:0 4px;letter-spacing:-.01em}}@media(max-width:380px){#navcells .cell{padding:0 2px;font-size:11px;letter-spacing:-.02em}#navcells{gap:1px}}@media(max-width:340px){#nav .wrap{gap:6px;padding-left:12px;padding-right:12px}#navcells .cell{font-size:10.5px;padding:0 1px}}
+/* process: equal segments, no dates */
+#process .ribbon{margin-top:14px}#process .ticks{display:none}
+@media(max-width:640px){#process .rcells span{min-width:0;font-size:12px;letter-spacing:-.01em}}@media(max-width:400px){#process .rcells span{font-size:11.5px;letter-spacing:-.02em}}@media(max-width:440px){#process .rcells span{white-space:normal;text-align:center;line-height:1.15}}
+/* spaces: drawn on the next section's edge */
+.gapc{overflow:visible;z-index:2}.gapc svg{overflow:visible}
+/* sections still to be filled */
+.ax-todo{margin-top:28px;padding:44px 20px;border:1.5px dashed var(--line);border-radius:12px;text-align:center;color:#7b768a;font-size:15px}
+/* end */
+#ax-close{border-top:0;padding-bottom:0}.ax-end{background:#F6F3FF;display:grid;grid-template-columns:auto auto;justify-content:center;gap:clamp(18px,8vw,104px);padding:48px 20px 0;overflow:hidden}
+.ax-ph{position:relative;width:clamp(120px,38vw,290px);aspect-ratio:1/1.975;border:2.2px solid #2B2740;border-bottom:0;border-radius:42px 42px 0 0;overflow:hidden;background:#E7E1F9}.ax-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ax-ph:after{content:"";position:absolute;top:1.6%;left:50%;width:15%;height:4.5px;margin-left:-7.5%;border-radius:4px;background:#2B2740}
+.js .ax-ph .q{opacity:0}.js .ax-end.in .q{opacity:1;transition:opacity .9s ease 1s}
+#ax-close .dc-line{margin-top:56px;max-width:none;font-size:clamp(28px,3.4vw,42px);line-height:1.2;letter-spacing:-.01em;font-weight:600}#ax-close .dc-line span{display:block;color:var(--teal);margin-top:6px}.dc-cred{text-wrap:balance;margin-top:28px;font-size:13px;color:var(--grey)}
+@media(max-width:640px){.ax-ph{border-width:1.6px;border-radius:23px 23px 0 0}.ax-ph:after{height:2.6px}.ax-end{padding:26px 12px 0}#ax-close .dc-line{margin-top:36px}}
+/* the clip player */
+.axv{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(20,15,38,.95);padding:14px;overscroll-behavior:contain;touch-action:manipulation;--h:min(calc(100vh - 88px),calc((100vw - 28px)*2.2194),1000px)}.axv.on{display:grid}
+@supports(height:1svh){.axv{--h:min(calc(100svh - 88px),calc((100vw - 28px)*2.2194),1000px)}}
+.axv .bx{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative}
+.axv video{display:block;height:var(--h);width:calc(var(--h)/2.2194);object-fit:cover;border-radius:14px;background:none;cursor:pointer}
+.axv .ctl{display:flex;align-items:center;gap:12px;height:48px;width:max(calc(var(--h)/2.2194),276px)}
+.axv button{-webkit-tap-highlight-color:transparent}.axv .ctl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;color:#fff;font:600 14px/1 "General Sans",sans-serif;height:44px;touch-action:manipulation}.axv .ctl button:focus-visible,.axv input:focus-visible,.axv .x:focus-visible{outline:2px solid #A48DFF;outline-offset:2px}
+.axv .ctl .pp{flex:none;width:44px;border-radius:50%;background:rgba(255,255,255,.14)!important}.axv .pp:hover{background:rgba(255,255,255,.24)!important}.axv .pp .ic{width:20px;height:20px}
+.axv .spd{flex:none;display:flex;padding:3px;border-radius:24px;background:rgba(255,255,255,.14)}.axv .ctl .spd button{height:38px;min-width:46px;padding:0 9px;border-radius:20px;text-align:center}.axv .ctl .spd button[aria-pressed=true]{background:#fff;color:#1E2422}
+.axv input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;margin:0;background:none;cursor:pointer;touch-action:none;--p:0%}
+.axv input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#A48DFF var(--p),rgba(255,255,255,.28) var(--p))}.axv input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#A48DFF var(--p),rgba(255,255,255,.28) var(--p))}
+.axv input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;border:0}.axv input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:0}
+.axv .x{position:absolute;top:14px;right:14px;background:#fff!important;color:#1E2422!important;border:0}.axv .err{position:absolute;top:40%;left:50%;transform:translateX(-50%);width:230px;margin:0;padding:14px 16px;border-radius:12px;background:#fff;color:#1E2422;font-size:15px;text-align:center}.axv .err[hidden]{display:none}
+/* a phone held sideways: the controls stand beside the clip */
+@media(max-height:480px) and (min-aspect-ratio:1/1){.axv{--h:calc(100vh - 28px)}.axv .bx{flex-direction:row;gap:28px}.axv .ctl{width:min(300px,42vw)}}
+@supports(height:1svh){@media(max-height:480px) and (min-aspect-ratio:1/1){.axv{--h:calc(100svh - 28px)}}}
+/* the final design cards */
+.fcard{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);width:100%;margin-top:56px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#F6F3FF;color:#1E2422;transition:border-color .2s;-webkit-tap-highlight-color:transparent}
+.fcard:hover{border-color:#5B3FD0}.fcard:focus-visible{outline:3px solid #8A6BFF;outline-offset:3px}
+.fcard .po{position:relative;display:block;background:#E7E1F9;height:clamp(250px,26vw,310px);overflow:hidden}
+.fcard .ph{position:absolute;left:50%;width:290px;margin-left:-145px;box-sizing:border-box;border:2.2px solid #2B2740;overflow:hidden;background:#5b2a8c}.fcard .ph img{display:block;width:100%;height:auto}
+.fcard.mrec .ph{bottom:28px;border-top:0;border-radius:0 0 38px 38px}.fcard.audio .ph{top:28px;border-bottom:0;border-radius:38px 38px 0 0}
+.fcard.audio .ph:after{content:"";position:absolute;top:9px;left:50%;width:44px;height:4.500px;margin-left:-22px;border-radius:4px;background:#2B2740}
+.fcard .po i:before{content:"";position:absolute;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;background:#5B3FD0;box-shadow:0 0 0 4px rgba(255,255,255,.95);transition:transform .2s}.fcard .po i:after{content:"";position:absolute;right:34px;bottom:35px;border-left:17px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.fcard:hover .po i:before{transform:scale(1.06)}
+.fcard .tx{align-self:center;display:block;padding:28px clamp(24px,4vw,52px)}.fcard .tx .lbl{display:block}.fcard b{display:block;margin-top:10px;font-size:clamp(22px,2.4vw,28px);line-height:1.2;font-weight:600}.fcard .tx>span:last-child{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:var(--grey);text-wrap:pretty}
+@media(max-width:640px){.fcard{grid-template-columns:1fr;margin-top:40px}.fcard .po{height:264px}.fcard .ph{width:252px;margin-left:-126px}.fcard .tx{padding:20px 20px 24px}}
+@media(prefers-reduced-motion:reduce){.js .ax-ph .q{opacity:1;transition:none!important}}
+/* section banners: the page track shows on phones too */
+@media(max-width:600px){.phase-band .ptrack{display:flex;gap:7px;margin-top:4px}.phase-band .ptrack button{font-size:12.5px;padding:8px 0;margin:-8px 0}.lg{display:none}}
+
+/* a phone held sideways: the cover is taller than the screen, so the drawing stays whole and clear of the buttons */
+@media(min-width:560px) and (max-height:539px){header#top.hero.day{height:540px;min-height:540px}}
+
+/* the narrowest phones: the title stays on its two lines */
+@media(max-width:360px){.hero.day h1{font-size:calc((100vw - 40px)/7.75)}}

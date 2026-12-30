@@ -14,8 +14,8 @@
   const P = [
     {id: 'ev', a: '#057E68', live: true, href: '../ev-charging/index.html', name: "Reimagining Tomorrow's EV Charging", line: 'EVs win in the city. They lose on the highway.'},
     {id: 'bb', a: '#3A3D3F', live: true, href: '../braille-beads/index.html', name: 'Enhancing the Learnability of Braille', line: 'A child who loses their sight has to learn to read again.', hon: 'Silver Prize, Taiwan International Student Design Competition 2025'},
-    {id: 'sah', a: '#2D5FA8', live: false, name: 'Assisting Navigation & Safety in Pilgrimages', line: 'On a mountain pilgrimage, the path, the weather and the signal can all fail at once.', hon: 'Finalist, Smart India Hackathon 2023'},
-    {id: 'adx', a: '#5B3FD0', live: false, name: 'Making Ads feel Part of the Game', line: 'For most players, ads are the price of the game.'}
+    {id: 'adx', a: '#5B3FD0', live: true, href: '../ad-experience/index.html', name: 'Making Ads feel Part of the Game', line: 'For most players, ads are the price of the game.'},
+    {id: 'sah', a: '#2D5FA8', live: false, name: 'Assisting Navigation & Safety in Pilgrimages', line: 'On a mountain pilgrimage, the path, the weather and the signal can all fail at once.', hon: 'Finalist, Smart India Hackathon 2023'}
   ];
 
   // ---------- the way back ----------
@@ -77,17 +77,7 @@
     h += `<g class="flag"><circle cx="214" cy="118" r="5" fill="var(--a)"/><path d="M214 118 V96" stroke="var(--a)" stroke-width="1.4"/><path d="M214 96 L231 101 L214 106 Z" fill="var(--a)"/></g>`;
     return h;
   };
-  const ADX = () => {
-    let h = ''; const word = 'ROLLWORDSPLAY'.split(''); let n = 0;
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
-      const x = 74 + c * 44, y = 34 + r * 44; if (r >= 1 && r <= 2 && c >= 3 && c <= 4) continue;
-      h += `<rect x="${x}" y="${y}" width="36" height="36" rx="7" fill="#F6F4F0" stroke="rgba(30,36,34,.35)" stroke-width="1.1" vector-effect="non-scaling-stroke"/><text x="${x + 18}" y="${y + 24}" text-anchor="middle" font-family="General Sans" font-weight="500" font-size="15" fill="rgba(30,36,34,.55)">${word[n++ % word.length]}</text>`;
-    }
-    h += `<rect class="ac slot" x="206" y="78" width="80" height="80" rx="10" style="stroke:rgba(91,63,208,.5)"/>`;
-    h += `<g class="drop"><rect x="206" y="78" width="80" height="80" rx="10" fill="var(--a)"/><text x="246" y="124" text-anchor="middle" font-family="General Sans" font-weight="500" font-size="18" fill="#F6F4F0">Ad</text><circle cx="234" cy="138" r="2.4" fill="#F6F4F0"/><circle cx="246" cy="138" r="2.4" fill="#F6F4F0" opacity=".6"/><circle cx="258" cy="138" r="2.4" fill="#F6F4F0" opacity=".3"/></g>`;
-    return h;
-  };
-  const DRAW = {ev: () => EV, bb: BB, sah: SAH, adx: ADX};
+  const DRAW = {ev: () => EV, bb: BB, sah: SAH, adx: () => ''};
 
   // ---------- the section: the next project first, so all four read as a path ----------
   const i0 = P.findIndex(p => p.id === here);
@@ -105,6 +95,7 @@
       <div class="psm-top"><div><p class="psm-k">While you're here</p><h2 class="psm-h">One more, while the water's warm.</h2></div>
         <div class="psm-arrows"><button type="button" data-s="-1" aria-label="Previous project">${ARROW_L}</button><button type="button" data-s="1" aria-label="Next project">${ARROW_R}</button></div></div>
       <div class="psm-row">${others.map(card).join('')}</div></div>`;
+  sec.querySelectorAll('.psm-adx .psm-f svg').forEach(PS.adx);
   sec.querySelectorAll('.psm-sah .mask').forEach(m => m.style.setProperty('--L', m.getTotalLength()));
 
   // arrows (tablet): move one card at a time

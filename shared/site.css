@@ -27,12 +27,13 @@ a{color:inherit}
 .top a:focus-visible{outline:2px solid var(--water);outline-offset:3px}
 .top .nm{display:inline-flex;align-items:center;gap:10px}
 .top .nm i{width:9px;height:9px;border-radius:50%;background:var(--water);box-shadow:0 0 0 4px color-mix(in srgb,var(--water) 14%,transparent)}
-@media (max-width:640px){.top nav a{padding:0 13px;font-size:14px}.top nav a svg,.top .nm b span{display:none}}
+/* less room: first the surname goes, then the small arrow. The tabs keep their full size */
+@media (max-width:640px){.top .nm b span{display:none}}
+@media (max-width:559px){.top nav a svg{display:none}}
 @media (max-height:480px){.top nav{padding:3px}.top nav a{min-height:34px}}
 
 /* the place you are in: one at a time; Résumé is an action, so never lit */
 .top nav a[aria-current]{background:#E2DED4}
 /* phones: four places share the whole row; the name steps aside, "Home" does its job */
-@media (max-width:640px){.top nav{gap:0}.top nav a{padding:0 9px;font-size:14px}}
-@media (max-width:520px){.top .nm{display:none}.top nav{flex:1}.top nav a{flex:1;justify-content:center;padding:0;font-size:15px}}
-@media (max-width:356px){.top nav a{font-size:14px}.top nav a.cv{padding:0 9px;flex:none}}
+@media (max-width:520px){.top .nm{display:none}.top nav{flex:1;gap:0}.top nav a{flex:1 1 auto;justify-content:center;padding:0;font-size:15px}}
+@media (max-width:356px){.top nav a{font-size:14px}}

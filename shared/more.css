@@ -78,10 +78,6 @@ a.psm-c:focus-visible .psm-open{background:var(--a);gap:13px}
 .psm-sah.play .mask{stroke-dashoffset:calc(var(--L) * -1);transition:stroke-dashoffset 2s cubic-bezier(.45,.05,.35,1) .2s}
 .psm-sah .flag{opacity:0;transform:translateY(-14px)}
 .psm-sah.play .flag{opacity:1;transform:none;transition:transform .6s cubic-bezier(.3,1.5,.5,1) 2.1s,opacity .3s ease 2.1s}
-.psm-adx .drop{transform:translateY(-90px);opacity:0}
-.psm-adx.play .drop{transform:none;opacity:1;transition:transform .9s cubic-bezier(.3,1.35,.5,1) .3s,opacity .3s ease .3s}
-.psm-adx .slot{stroke-dasharray:4 5}
-.psm-adx.play .slot{opacity:0;transition:opacity .3s ease 1s}
 
 /* the bridge, from here to the next case study */
 .psm-bridge{position:fixed;z-index:2147483000;overflow:hidden;pointer-events:none;background:#F6F4F0;border-radius:22px}
@@ -89,7 +85,7 @@ a.psm-c:focus-visible .psm-open{background:var(--a);gap:13px}
 .psm-bridge .flood{position:absolute;inset:0}
 .psm-bridge .cable{fill:none;stroke:#057E68;stroke-width:2;stroke-linecap:round}
 .psm-bridge.psm-bb{transition:background-color .7s cubic-bezier(.65,0,.25,1) .1s}
-.psm-bridge.psm-bb.dark{background-color:#2A2A2A}
+.psm-bridge.psm-bb.dark{background-color:#1F1F1F}
 .psm-bridge.psm-bb .psm-f rect,.psm-bridge.psm-bb .psm-f ellipse,.psm-bridge.psm-bb .psm-f .pin{transition:stroke .6s ease .2s,fill .6s ease .2s}
 .psm-bridge.psm-bb.dark .psm-f rect{stroke:rgba(255,255,255,.55);fill:rgba(255,255,255,0)}
 .psm-bridge.psm-bb.dark .psm-f ellipse{stroke:rgba(255,255,255,.28)}
@@ -97,7 +93,7 @@ a.psm-c:focus-visible .psm-open{background:var(--a);gap:13px}
 .psm-bridge.psm-bb.play.dark .psm-f .pin.up{fill:#FFFFFF;stroke:#FFFFFF}
 
 @media (prefers-reduced-motion:reduce){.psm *,.psm-back,.psm-nb{animation:none!important;transition:none!important}
-  .psm-ev .car,.psm-adx .drop,.psm-sah .flag{transform:none;opacity:1}.psm-sah .mask{display:none}.psm-bb .pin.up{fill:var(--a);transform:none}.psm-ev .bulb,.psm-ev .halo{fill:var(--a)}}
+  .psm-ev .car,.psm-sah .flag{transform:none;opacity:1}.psm-sah .mask{display:none}.psm-bb .pin.up{fill:var(--a);transform:none}.psm-ev .bulb,.psm-ev .halo{fill:var(--a)}}
 
 .psm-c.rest,.psm-c.rest *{transition:none!important}
 .psm-near #totop,.psm-near .skimfab{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .3s ease,visibility 0s .3s!important}

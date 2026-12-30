@@ -8,7 +8,7 @@
 var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
 if(!r||!(r.toWork||(nv&&nv.type==='back_forward'))){window.PSTOP=true;return;}
 var o=document.createElement('div');o.id='ps-hold';o.setAttribute('aria-hidden','true');
-o.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:'+(r.id==='ev'?'#0D1714':'#2A2A2A');
+o.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:'+(r.id==='ev'?'#057E68':r.id==='adx'?'#5B3FD0':'#1F1F1F');
 window.PSQ=true;document.documentElement.appendChild(o);setTimeout(function(){o.remove();},6000);})();</script>
 <script>/* every load starts at the top, unless this is the way back from a case study. The record of a case study is used up on return, so a refresh never finds one */
 try{history.scrollRestoration='manual';}catch(e){}
@@ -89,7 +89,7 @@ if(window.PSTOP)(function(){var on=true,t0=0,off=function(){on=false;};
 .k{font-size:16px;line-height:1.4;font-weight:500;color:var(--water);letter-spacing:.01em}
 .work h2{margin:10px 0 0;font-family:"Fraunces",Georgia,serif;font-weight:340;font-size:clamp(36px,4.2vw,60px);line-height:1.04;letter-spacing:-.015em;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0}
 .grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
-@media (max-width:900px){.grid{grid-template-columns:1fr}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
 .pc{--a:var(--ink);-webkit-tap-highlight-color:transparent;position:relative;display:flex;flex-direction:column;border-radius:24px;background:#F6F4F0;box-shadow:inset 0 0 0 1px rgba(30,36,34,.1);text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .5s var(--ease)}
 a.pc{cursor:pointer}
 a.pc:focus-visible{transform:translateY(-6px);background:#F6F4F0;box-shadow:inset 0 0 0 1px rgba(30,36,34,.22),0 26px 50px -30px rgba(30,36,34,.45)}
@@ -130,7 +130,7 @@ a.pc:focus-visible .open{background:var(--a);gap:14px}
 .ev.play .car{transform:none;opacity:1;transition:transform 1.8s cubic-bezier(.2,.75,.25,1) .2s,opacity .6s ease .2s}
 .ev.play .bulb,.ev.play .halo{fill:var(--a);transition:fill .6s ease 1.9s}
 .ev.play .halo{opacity:.2;transition:fill .6s ease 1.9s}
-/* Braille Beads: pins rise on the front bead */
+/* Braille Beads: the two large Braille letters rise, dot by dot */
 .bb .pin{fill:#F6F4F0;stroke:var(--a);stroke-width:1.2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;transform:scale(.55)}
 .bb.play .pin.up{fill:var(--a);transform:scale(1);transition:transform .5s cubic-bezier(.3,1.6,.5,1) var(--d),fill .3s ease var(--d)}
 /* Sahayatri: the path climbs, a pin settles at the top */
@@ -140,11 +140,7 @@ a.pc:focus-visible .open{background:var(--a);gap:14px}
 .sah .flag{opacity:0;transform:translateY(-14px)}
 .sah.play .flag{opacity:1;transform:none;transition:transform .6s cubic-bezier(.3,1.5,.5,1) 2.1s,opacity .3s ease 2.1s}
 /* Ad Experience: the ad tile drops into its slot */
-.adx .drop{transform:translateY(-90px);opacity:0}
-.adx.play .drop{transform:none;opacity:1;transition:transform .9s cubic-bezier(.3,1.35,.5,1) .3s,opacity .3s ease .3s}
-.adx .slot{stroke-dasharray:4 5}
-.adx.play .slot{opacity:0;transition:opacity .3s ease 1s}
-@media (prefers-reduced-motion:reduce){.ev .car,.adx .drop,.sah .flag{transform:none;opacity:1}.sah .mask{display:none}.bb .pin.up{fill:var(--a);transform:none}.ev .bulb,.ev .halo{animation:none;fill:var(--a)}}
+@media (prefers-reduced-motion:reduce){.ev .car,.sah .flag{transform:none;opacity:1}.sah .mask{display:none}.bb .pin.up{fill:var(--a);transform:none}.ev .bulb,.ev .halo{animation:none;fill:var(--a)}}
 </style>
 <section class="work" id="work">
   <div class="hd"><div class="k">Work</div><h2>A few things I've worked on.</h2></div>
@@ -186,21 +182,21 @@ a.pc:focus-visible .open{background:var(--a);gap:14px}
       </div>
     </a>
 
+    <a class="pc adx" style="--a:#5B3FD0" href="work/ad-experience/index.html" data-bridge="adx" aria-label="Making Ads feel Part of the Game: open the case study">
+      <div class="frag"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="tiles"></svg></div>
+      <div class="txt">
+        <div class="nm2">Making Ads feel Part of the Game</div>
+        <h3>For most players, ads are the price of the game.</h3>
+        <div class="foot2"><span class="open">Open the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+    </a>
+
     <article class="pc sah" style="--a:#2D5FA8" tabindex="0" aria-label="Assisting Navigation and Safety in Pilgrimages: case study coming soon">
       <div class="frag"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="mtn"></svg></div>
       <div class="txt">
         <div class="nm2">Assisting Navigation &amp; Safety in Pilgrimages</div>
         <h3>On a mountain pilgrimage, the path, the weather and the signal can all fail at once.</h3>
         <div class="hon">Finalist, Smart India Hackathon 2023</div>
-        <div class="foot2"><span class="soon"><i></i>Case study coming soon</span></div>
-      </div>
-    </article>
-
-    <article class="pc adx" style="--a:#5B3FD0" tabindex="0" aria-label="Making Ads feel Part of the Game: case study coming soon">
-      <div class="frag"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="tiles"></svg></div>
-      <div class="txt">
-        <div class="nm2">Making Ads feel Part of the Game</div>
-        <h3>For most players, ads are the price of the game.</h3>
         <div class="foot2"><span class="soon"><i></i>Case study coming soon</span></div>
       </div>
     </article>
@@ -298,93 +294,55 @@ a.pc:focus-visible .open{background:var(--a);gap:14px}
     edge = document.querySelector('.who').offsetLeft / W;   // the quiet corner sits wherever the words sit
     cell = W < 700 ? 9 : 11;
     cols = Math.ceil(W / cell) + 1; rows = Math.ceil(H / cell) + 1;
-    grid = new Float32Array(cols * rows);
+    grid = new Float32Array(cols * rows); settle0(); veil = null;
   };
 
   const water = getComputedStyle(document.documentElement).getPropertyValue('--water').trim();
-  // one contour line of a grid of heights (marching squares)
-  const trace = (ctx, grid, cols, rows, cell, L) => {
-    for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
-      const a = grid[j * cols + i], b = grid[j * cols + i + 1], c = grid[(j + 1) * cols + i + 1], d = grid[(j + 1) * cols + i];
-      const idx = (a > L) | ((b > L) << 1) | ((c > L) << 2) | ((d > L) << 3);
-      if (idx === 0 || idx === 15) continue;
-      const x = i * cell, y = j * cell;
-      const e = [
-        [x + cell * (L - a) / (b - a), y],
-        [x + cell, y + cell * (L - b) / (c - b)],
-        [x + cell * (L - d) / (c - d), y + cell],
-        [x, y + cell * (L - a) / (d - a)]
-      ];
-      const seg = (p, q) => { ctx.moveTo(e[p][0], e[p][1]); ctx.lineTo(e[q][0], e[q][1]); };
-      switch (idx) {
-        case 1: case 14: seg(3, 0); break;
-        case 2: case 13: seg(0, 1); break;
-        case 3: case 12: seg(3, 1); break;
-        case 4: case 11: seg(1, 2); break;
-        case 5: seg(3, 0); seg(1, 2); break;
-        case 6: case 9: seg(0, 2); break;
-        case 7: case 8: seg(3, 2); break;
-        case 10: seg(0, 1); seg(2, 3); break;
-      }
-    }
-  };
-
   // a slow, deep field: a few long waves that never quite repeat
-  const field = (x, y, t) => {
-    const u = x / 520, v = y / 520;
-    let f = Math.sin(u * 1.3 + t * .021 + Math.sin(v * 1.1 + t * .013) * 1.4)
-          + .7 * Math.sin(v * 1.9 - t * .017 + Math.cos(u * .8 - t * .011) * 1.2)
-          + .45 * Math.sin((u + v) * 2.6 + t * .029)
-          + .25 * Math.sin(u * 4.1 - v * 3.3 - t * .023);
-    // the quiet corner: the field flattens where the words sit
-    const qx = x / W, qy = y / H;
-    const quiet = Math.max(0, 1 - Math.hypot((qx - edge) * 1.5, (qy - .86) * 1.9));
-    const q = Math.min(1, quiet * 1.3) * .9; f = f * (1 - q) + .1 * q;   // settles between two contour levels, so no line crosses the words
-    // presses: a soft hollow that fills back in, late
-    for (const p of touches) {
-      const d2 = ((x - p.x) ** 2 + (y - p.y) ** 2) / (p.r * p.r);
-      if (d2 < 9) f -= p.a * Math.exp(-d2);
+  // (every wave is a sine of a sum, so each frame needs one sine per row and column, not six per point)
+  let calm = null, veil = null;
+  const settle0 = () => {   // the quiet corner: the field flattens where the words sit, between two contour levels, so no line crosses them
+    calm = new Float32Array(cols * rows);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) calm[j * cols + i] = Math.min(1, Math.max(0, 1 - Math.hypot((i * cell / W - edge) * 1.5, (j * cell / H - .86) * 1.9)) * 1.3) * .9;
+  };
+  const fill = t => {
+    const S = Math.sin, C = Math.cos, k = cell / 520, sc = (n, g) => { const s = new Float64Array(n), c = new Float64Array(n); for (let i = 0; i < n; i++) { const a = g(i * k); s[i] = S(a); c[i] = C(a); } return [s, c]; };
+    const [a1, b1] = sc(cols, u => u * 1.3 + t * .021), [a2, b2] = sc(rows, v => S(v * 1.1 + t * .013) * 1.4), [a3, b3] = sc(rows, v => v * 1.9 - t * .017), [a4, b4] = sc(cols, u => C(u * .8 - t * .011) * 1.2);
+    const [a5, b5] = sc(cols, u => u * 2.6 + t * .029), [a6, b6] = sc(rows, v => v * 2.6), [a7, b7] = sc(cols, u => u * 4.1 - t * .023), [a8, b8] = sc(rows, v => v * 3.3);
+    for (let j = 0, o = 0; j < rows; j++) for (let i = 0; i < cols; i++, o++) {
+      let f = a1[i] * b2[j] + b1[i] * a2[j] + .7 * (a3[j] * b4[i] + b3[j] * a4[i]) + .45 * (a5[i] * b6[j] + b5[i] * a6[j]) + .25 * (a7[i] * b8[j] - b7[i] * a8[j]);
+      const q = calm[o]; f = f * (1 - q) + .1 * q;
+      for (const p of touches) { const d2 = ((i * cell - p.x) ** 2 + (j * cell - p.y) ** 2) / (p.r * p.r); if (d2 < 9) f -= p.a * Math.exp(-d2); }   // presses: a soft hollow that fills back in, late
+      grid[o] = f;
     }
-    return f;
   };
 
   const LEVELS = [];
   for (let k = -2.2; k <= 2.2001; k += .2) LEVELS.push(+k.toFixed(2));
 
-  const draw = (now) => {
-    const t = now / 1000 * 6;
-    // presses relax
-    for (let i = touches.length - 1; i >= 0; i--) {
+  let before = 0;
+  const draw = now => {
+    const t = now / 1000 * 6, dt = Math.min(4, Math.max(0, (now - before) / 16.667)); before = now;
+    for (let i = touches.length - 1; i >= 0; i--) {   // presses relax, at the same pace on every screen
       const p = touches[i];
-      p.a += (p.target - p.a) * .03;           // sinks slowly
-      if (p.released) p.target *= .985;        // and fills back in, slower
+      p.a += (p.target - p.a) * (1 - .97 ** dt);
+      if (p.released) p.target *= .985 ** dt;
       if (p.released && p.a < .01) touches.splice(i, 1);
     }
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) grid[j * cols + i] = field(i * cell, j * cell, t);
-
-    ctx.setTransform(D, 0, 0, D, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineJoin = 'round';
-    for (const L of LEVELS) {
-      const main = Math.abs(L) < .001;       // one contour, the waterline, carries the colour
-      ctx.beginPath();
-      trace(ctx, grid, cols, rows, cell, L);
-      if (main) { ctx.strokeStyle = water; ctx.globalAlpha = .85; ctx.lineWidth = 1.5; }
-      else { const depth = 1 - Math.abs(L) / 2.4; ctx.strokeStyle = `rgba(30,36,34,${(.07 + depth * .13).toFixed(3)})`; ctx.lineWidth = 1; }
-      ctx.stroke(); ctx.globalAlpha = 1;
-    }
-    const y0 = barH(), g = ctx.createLinearGradient(0, y0, 0, y0 + 80);
-    g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, y0 + 80); ctx.globalCompositeOperation = 'source-over';
-  };
-
-  // keep the words on still water: lines thin out around them
-  const hush = () => {
-    const w = document.querySelector('.who').getBoundingClientRect(), r = first.getBoundingClientRect();
-    const cx = w.left - r.left + w.width * .45, cy = w.top - r.top + w.height * .5, rr = Math.max(w.width, w.height) * .95;
-    const g = ctx.createRadialGradient(cx, cy, rr * .35, cx, cy, rr);
-    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+    fill(t);
+    ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
+    PS.contours(grid, cols, rows, cell, LEVELS).forEach((path, k) => {
+      const L = LEVELS[k];   // one contour, the waterline, carries the colour
+      if (Math.abs(L) < .001) { ctx.strokeStyle = water; ctx.globalAlpha = .85; ctx.lineWidth = 1.5; }
+      else { ctx.strokeStyle = `rgba(30,36,34,${(.07 + (1 - Math.abs(L) / 2.4) * .13).toFixed(3)})`; ctx.lineWidth = 1; }
+      ctx.stroke(path); ctx.globalAlpha = 1;
+    });
+    // the lines thin out under the bar and around the words: one mask, drawn once and kept
+    if (!veil) { veil = document.createElement('canvas'); veil.width = Math.ceil(W / 2); veil.height = Math.ceil(H / 2); const v = veil.getContext('2d'); v.scale(.5, .5);
+      const y0 = barH(), a = v.createLinearGradient(0, y0, 0, y0 + 80); a.addColorStop(0, '#000'); a.addColorStop(1, 'rgba(0,0,0,0)'); v.fillStyle = a; v.fillRect(0, 0, W, y0 + 80);
+      const w = document.querySelector('.who').getBoundingClientRect(), r = first.getBoundingClientRect(), cx = w.left - r.left + w.width * .45, cy = w.top - r.top + w.height * .5, rr = Math.max(w.width, w.height) * .95;
+      const g = v.createRadialGradient(cx, cy, rr * .35, cx, cy, rr); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); v.fillStyle = g; v.fillRect(0, 0, W, H); }
+    ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(veil, 0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
   };
   // the pointer rests on the surface; the longer it stays still, the deeper it presses
   let active = null;
@@ -403,19 +361,19 @@ a.pc:focus-visible .open{background:var(--a);gap:14px}
   first.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') lift(); });
   first.addEventListener('pointerleave', lift);
 
-  // drawn whenever any of it is on screen, asked fresh on every frame; and drawn again at once after anything that empties the canvas
-  const paint = now => { if (W && H) { draw(rm ? 0 : now); hush(); } };
-  const loop = now => { requestAnimationFrame(loop); if (scrollY < first.offsetTop + first.offsetHeight) paint(now); };
+  // drawn while any of it is on screen, and again at once after anything that empties the canvas
+  const paint = now => { if (W && H) draw(rm ? 0 : now); };
+  let shown = 0; const loop = now => { if (!touches.length && now - shown < 30) return; shown = now; paint(now); };   // left alone, the water is slow: 30 pictures a second are plenty
   const renew = () => { size(); paint(performance.now()); };
   renew(); new ResizeObserver(() => { if (first.clientWidth !== W || first.clientHeight !== H) renew(); }).observe(first);
   addEventListener('resize', renew); addEventListener('pageshow', renew); cv.addEventListener('contextrestored', renew);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) renew(); });
-  if (!rm) requestAnimationFrame(loop);
+  if (!rm) PS.loop(first, loop); if (document.fonts) document.fonts.ready.then(renew);
   requestAnimationFrame(() => requestAnimationFrame(() => first.classList.add('ready')));
 
   // ---------- the work ----------
   const NS = 'http://www.w3.org/2000/svg';
-  // Braille Beads: ten beads evenly along the ring; the front bead raises the letter "p"
+  // Braille Beads: an open book, from print to Braille
   document.getElementById('beads').innerHTML = PS.beads();
   // Sahayatri: a mountain seen from above, as contour rings (the same language as the first screen); a dotted path climbs to the top
   {
@@ -438,17 +396,7 @@ a.pc:focus-visible .open{background:var(--a);gap:14px}
   }
   // Ad Experience: a board of word tiles with one space kept for the ad
   {
-    const g = document.getElementById('tiles'); let h = '';
-    const word = 'ROLLWORDSPLAY'.split(''); let n = 0;
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
-      const x = 74 + c * 44, y = 34 + r * 44;
-      if (r >= 1 && r <= 2 && c >= 3 && c <= 4) continue;
-      const L = word[n++ % word.length];
-      h += `<rect x="${x}" y="${y}" width="36" height="36" rx="7" fill="#F6F4F0" stroke="rgba(30,36,34,.35)" stroke-width="1.1" vector-effect="non-scaling-stroke"/><text x="${x + 18}" y="${y + 24}" text-anchor="middle" font-family="General Sans" font-weight="500" font-size="15" fill="rgba(30,36,34,.55)">${L}</text>`;
-    }
-    h += `<rect class="ac slot" x="206" y="78" width="80" height="80" rx="10" style="stroke:rgba(91,63,208,.5)"/>`;
-    h += `<g class="drop"><rect x="206" y="78" width="80" height="80" rx="10" fill="var(--a)"/><text x="246" y="124" text-anchor="middle" font-family="General Sans" font-weight="500" font-size="18" fill="#F6F4F0">Ad</text><circle cx="234" cy="138" r="2.4" fill="#F6F4F0"/><circle cx="246" cy="138" r="2.4" fill="#F6F4F0" opacity=".6"/><circle cx="258" cy="138" r="2.4" fill="#F6F4F0" opacity=".3"/></g>`;
-    g.innerHTML = h;
+    PS.adx(document.getElementById('tiles'));
   }
   // every drawing on the page takes its turn through one stage (shared/stage.js)
   const stones = document.querySelector('.scene[data-scene="stones"]'), vessels = document.querySelector('.scene[data-scene="vessels"]');

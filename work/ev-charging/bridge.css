@@ -1,0 +1,58 @@
+/* EV Charging: the bridge from the website (cover, facts, spaces between sections, end). Settled 25 Dec 2026. */
+.hero.day{display:block;background:#F3F4EE;color:#1E2422;--u:1}
+.hero.day::after{display:none}
+.hero.day .art{position:absolute;inset:0;overflow:hidden}.hero.day .art svg{position:absolute;inset:0;display:block}
+.hero.day .tx{position:absolute;z-index:3;left:max(24px,calc((100% - 974px)/2));right:24px;top:calc(108px*var(--v,1))}
+.hero.day h1{margin:0 0 0 -2px;max-width:none;font:520 calc(70px*var(--u))/1.08 "PSM Fraunces",Fraunces,Georgia,serif;font-optical-sizing:none;font-variation-settings:"opsz" 60,"SOFT" 100;letter-spacing:-.018em;color:#1E2422}
+.hero.day h1 em{display:block;font-style:normal;color:#057E68;background:none;-webkit-text-fill-color:currentColor;animation:none!important;padding:0}
+.hero.day .sub{margin:18px 0 0;max-width:470px;font-size:18px;line-height:1.5;color:#3E4744}.hero.day .sub span{white-space:nowrap}
+.hero.day .ctas{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.hero.day .ctas .btn{margin:0;background:#fff!important;border:1.5px solid rgba(30,36,34,.35)!important;color:#1E2422!important}.hero.day .ctas .btn:hover{border-color:#1E2422!important}
+.hero.day .ctas .qrbtn[aria-pressed=true],.hero.day .ctas .qrbtn[aria-pressed=true]:hover{background:#057E68!important;border-color:#057E68!important;color:#fff!important}
+.hero.day .psm-back{background:#fff;color:#1E2422;border:1.5px solid rgba(30,36,34,.3);z-index:5}
+@media(min-width:700px){.hero.day .psm-back{left:max(24px,calc((100% - 974px)/2));margin-left:0}}
+.hero.day .cue{position:absolute;z-index:4;right:max(24px,calc((100% - 974px)/2));bottom:22px;margin:0;color:#FFFDF8;border:1.5px solid rgba(255,253,248,.6);background:none}
+@media(max-width:699px){.hero.day .tx{left:20px;right:20px;top:92px}.hero.day h1{font-size:42px}.hero.day .sub{margin-top:16px;font-size:17px}.hero.day .ctas{margin-top:22px}.hero.day .cue{right:20px}}
+@media(max-width:699px) and (max-height:720px){.hero.day .tx{top:78px}.hero.day h1{font-size:38px}.hero.day .sub{margin-top:12px;font-size:16px}.hero.day .ctas{margin-top:16px;gap:8px}.hero.day .ctas .btn{padding-left:13px;padding-right:13px;font-size:14px}}
+.hero.day .leave{position:absolute;inset:0;z-index:9;background:#057E68;clip-path:circle(0 at 50% 50%);pointer-events:none}
+/* facts */
+#glance .glance{align-items:stretch}
+#glance .nums div:nth-child(3),#glance .nums div:nth-child(4){border-bottom-width:1px}
+@media(min-width:861px){#glance .nums>div{padding:10.7px 20px}}
+#glance .ctx{margin-top:40px}
+#glance .ctx .std{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 40px;margin-top:12px}#glance .ctx .rows{display:grid}
+/* phones and tablets: Team beside Mentors, and Duration across the same two columns. Without mentors, Team sits beside Duration */
+@media(max-width:860px){#glance .ctx .std{grid-template-columns:1fr}#glance .ctx .rows:first-child>div:last-child{border-bottom:0}
+#glance .ctx .rows+.rows{grid-template-columns:1fr 1fr}#glance .ctx .rows+.rows>div:first-child{padding-right:12px}#glance .ctx .rows+.rows>div:nth-child(3){grid-column:1/-1;grid-template-columns:110px calc(50% - 16px) 1fr}#glance .ctx .rows+.rows>div:nth-child(3) p{display:contents}#glance .ctx .rows+.rows>div:nth-child(3) p i{font-size:16px;line-height:1.5}#glance .ctx .rows+.rows>div:nth-child(3) br{display:none}
+#glance .ctx .rows+.rows>div:first-child:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.12)}}
+@media(max-width:640px){#glance .ctx .rows+.rows>div{grid-template-columns:1fr;gap:4px;align-content:start}#glance .ctx .rows+.rows>div:nth-child(3){grid-template-columns:1fr}#glance .ctx .rows+.rows>div:nth-child(3) p{display:grid;grid-template-columns:1fr 1fr}}
+#glance .ctx a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}#glance .ctx a:hover{text-decoration-color:currentColor}#glance .ctx i{font-style:normal;white-space:nowrap}
+/* spaces between sections, and the end */
+.gapc{position:relative;height:190px;margin-top:-70px;overflow:hidden;pointer-events:none}.gapc svg{position:absolute;left:0;top:0;display:block}
+
+/* the narrowest phones: nothing pushes the page sideways */
+@media(max-width:430px){#nav .wrap{gap:12px}#navcells .cell{flex:1 1 auto}}
+@media(max-width:350px){#navcells .cell{padding:0 3px;font-size:11.5px}#journey .peek .btn.sm{padding:0 7px;gap:6px}}
+/* the bar: between phone and laptop the title steps aside, so the four sections always fit, with air */
+@media(min-width:641px) and (max-width:800px){#nav .brand{display:none}#nav .batt{max-width:none}}
+@media(min-width:1001px){#navcells .cell{padding:0 14px}}
+.hero.day .ctas .qrbtn{justify-content:center}
+/* tablets. The cover's text starts on the same line as the page below it */
+@media(min-width:481px){.hero.day .tx,.hero.day .psm-back{left:max(5vw,calc((100% - 974px)/2));right:5vw;margin-left:0}.hero.day .psm-back{right:auto}.hero.day .cue{right:max(5vw,calc((100% - 974px)/2))}}
+/* tablets. Concept labels take the full row; the four photos of the pilot stand three across */
+@media(min-width:761px) and (max-width:1000px){.fgrid .funnel{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:601px) and (max-width:860px){.da-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.da-steps span{font-size:15px}}
+/* tablets and small laptops. System architecture: the small labels grow, the drawing stays */
+@media(min-width:601px) and (max-width:820px),(min-width:1001px) and (max-width:1240px){.s2-fig svg[viewBox="0 0 760 480"] .ow{font-size:13.5px}.s2-fig svg[viewBox="0 0 760 480"] .job,.s2-fig svg[viewBox="0 0 760 480"] .ll{font-size:13.5px}.s2-fig svg[viewBox="0 0 760 480"] .ll.rot{font-size:12.5px}.s2-fig svg[viewBox="0 0 760 480"] .nd[data-n=sats] .ow{font-size:12px}}
+@media(min-width:601px){.s2-fig svg[viewBox="0 0 360 520"] .ow{font-size:11px}}
+
+/* a phone held sideways: the cover is taller than the screen, so the drawing stays whole and clear of the buttons */
+@media(min-width:560px) and (max-height:539px){header#top.hero.day{height:540px;min-height:540px}}
+
+/* phones: both cover buttons in one row, as on the other covers */
+@media(max-width:699px){.hero.day .ctas{gap:8px}.hero.day .ctas .btn{padding:0 13px!important;font-size:14px!important;gap:6px;white-space:nowrap}.hero.day .ctas .btn .ic{width:16px;height:16px}}
+@media(max-width:600px){.hero.day .ctas{flex-wrap:nowrap}}
+@media(max-width:389px){.hero.day .ctas a.btn .ic:last-child{display:none}}@media(max-width:350px){.hero.day .ctas .btn .ic{display:none}.hero.day .ctas .btn{padding:0 14px!important}}
+/* phones: the page track shows under every section title, as on the other projects; Deliver's six pages take two rows. Never in Quick read */
+@media(max-width:600px){body:not(.qr) .phase-band .ptrack{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px 8px;margin-top:4px}body:not(.qr) .phase-band .ptrack.dtk{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+.phase-band .ptrack button{font-size:12.5px;line-height:1.25;padding:8px 0;margin:-8px 0}.ptrack.dtk em,.ptrack.dtk button.cur em{visibility:visible;height:auto;direction:ltr!important;white-space:normal}}

@@ -9,7 +9,7 @@ var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[
 if(!d){ /* coming back from the next case study: hold the ground until it gathers into its card */
  var c=P.peek('ps-return-cs');
  if(c&&nv&&nv.type==='back_forward'){var h=document.createElement('div');h.id='ps-hold';h.setAttribute('aria-hidden','true');
-  h.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:'+(c.id==='ev'?'#0D1714':'#2A2A2A');
+  h.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:'+(c.id==='ev'?'#057E68':c.id==='adx'?'#5B3FD0':'#1F1F1F');
   window.PSQ=true;document.documentElement.appendChild(h);setTimeout(function(){h.remove();},8000);}
  return;}
 if(nv&&nv.type==='back_forward')return; /* a stale hand-off never replays on a history visit */
@@ -22,7 +22,8 @@ function reveal(){if(done)return;done=true;clearInterval(poll);
  var hero=document.querySelector('header.hero');if(hero)hero.classList.add('in');
  var a=o.animate([{opacity:1},{opacity:0}],{duration:rm?250:750,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
  a.onfinish=function(){o.remove();};setTimeout(function(){o.remove();},1400);}
-function settle(){requestAnimationFrame(function(){requestAnimationFrame(reveal);});}
+function settle(){var f=document.fonts&&document.fonts.load?document.fonts.load('380 60px "PSM Fraunces"'):0;Promise.race([Promise.resolve(f).catch(function(){}),new Promise(function(r){setTimeout(r,1500)})]).then(show);}
+function show(){requestAnimationFrame(function(){requestAnimationFrame(reveal);});}
 function photo(h){var bg=h.querySelector('.bg'),m=bg&&getComputedStyle(bg).backgroundImage.match(/url\(["']?([^"')]+)/g),u=m&&m[m.length-1].replace(/^url\(["']?/,'');
  if(!u||u.indexOf('data:')===0)return settle();var p=new Image();p.onload=p.onerror=settle;p.src=u;}
 /* the cover is ready once its whole header has been read */
@@ -41,9 +42,9 @@ setTimeout(reveal,7000);})();</script>
 <meta name="description" content="A service design capstone: making the car, not the driver, the integration layer of EV charging in India.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Pranay Saksena"><meta property="og:url" content="https://pranaysaksena.github.io/work/ev-charging/">
 <meta property="og:title" content="Reimagining Tomorrow's EV Charging · Pranay Saksena"><meta property="og:description" content="A service design capstone: making the car, not the driver, the integration layer of EV charging in India.">
-<meta property="og:image" content="https://pranaysaksena.github.io/previews/ev-charging-wide.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image" content="https://pranaysaksena.github.io/previews/ev-charging-square.jpg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://pranaysaksena.github.io/previews/ev-charging-wide.jpg">
+<meta property="og:image" content="https://pranaysaksena.github.io/previews/ev-charging-daylight-wide.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://pranaysaksena.github.io/previews/ev-charging-daylight-square.jpg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://pranaysaksena.github.io/previews/ev-charging-daylight-wide.jpg">
 <link rel="icon" href="../../icon.svg" type="image/svg+xml"><link rel="icon" href="../../icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../icon-180.png">
 <script>/* visitor counter (GoatCounter, no cookies): only on the real site */if(location.hostname==='pranaysaksena.github.io'){var gc=document.createElement('script');gc.async=true;gc.src='https://gc.zgo.at/count.js';gc.dataset.goatcounter='https://pranaysaksena.goatcounter.com/count';document.head.appendChild(gc);}</script>
 <!-- /details -->
@@ -389,7 +390,7 @@ border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(1.2);
 .pone.go>div.on{opacity:.25;transform:translateY(-4px)}
 .pone small{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
 .pone p{margin-top:4px;font-size:15px;color:#3A2B2E}
-@media(max-width:760px){.pains{display:none}.pone{display:grid}.jstat{margin-left:0;width:100%}}
+@media(max-width:1100px){.pains{display:none}.pone{display:grid}.jstat{margin-left:0;width:100%}}
 
 .silos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch}
 .silo{position:relative;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--mint)}
@@ -456,7 +457,7 @@ border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(1.2);
 .pair svg path{fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .4s var(--dl)}
 .go .pair .v{opacity:1;transform:none}.go .pair svg path{stroke-dashoffset:0}
 .pair.solo .v{opacity:1;transform:none}
-@media(max-width:900px){.stk{grid-template-columns:1fr;gap:20px}.smap{max-width:360px}.stk .smap{position:relative;top:0}}
+@media(max-width:1000px){.stk{grid-template-columns:1fr;gap:20px}.smap{max-width:360px}.stk .smap{position:relative;top:0}}
 @media(max-width:560px){.phead{display:none}.pair{grid-template-columns:1fr;gap:0}.pair svg{transform:rotate(90deg);margin:4px auto}.pair+.pair{margin-top:14px}}
 
 .sum.tiers{grid-template-columns:1fr;gap:18px}
@@ -1434,19 +1435,7 @@ footer hr{border:0;border-top:1px solid rgba(255,255,255,.16);margin:28px 0}
 @media(max-width:1000px){.s3-pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}.s3-map{grid-template-columns:1fr;gap:12px;min-height:0}.s3-lines{display:none}.s3-pay,.s3-svc,.s3-side{grid-column:1}.s3-side{display:block}.s3-en{position:static}
  .s3-c1[data-v="1"] .s3-pay{display:none}.s3-c1[data-v="0"] .s3-en{display:none}.s3-c1[data-v="1"] .s3-det{display:none}}
 
-@media(max-width:600px){
- .s3-c1,.s3-c2,.s3-bp{padding:12px}
- .s3-pay{display:grid;grid-template-columns:1fr 1fr;gap:6px}.s3-pay button{padding:7px 9px}.s3-pay button b{font-size:13px}
- .s3-det{display:none}
- .s3-c2{grid-template-columns:1fr}.s3-loop{width:260px;margin:0 auto}.s3-loop ul{padding:0 40px}.s3-once li small,.s3-pt small{display:none}
- .s3-on{grid-template-columns:auto minmax(0,1fr)}.s3-on>b{grid-row:auto;grid-column:1/-1}
- .s3-sup .s3-tag{display:none}
- .s3-bp{padding:12px 10px;width:auto;margin-left:0}.s3-g{column-gap:10px}.s3-lb{padding-top:8px}.s3-cd,.s3-tc span{font-size:11.5px;padding:5px 7px}.s3-jr span{font-size:12px}
- .s3-xi::before,.s3-xo::after{display:none}.s3-ha::before{left:-10px;width:9px;background-size:contain}
- .s3-tm{padding-bottom:4px}
- .s3-foot{display:none}
- .s3-steps button span{font-size:11.5px;white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere}
-}
+@media(max-width:600px){.s3-c1,.s3-c2{padding:12px}.s3-pay{display:grid;grid-template-columns:1fr 1fr;gap:6px}.s3-pay button{padding:7px 9px}.s3-pay button b{font-size:13px}.s3-det{display:none}.s3-c2{grid-template-columns:1fr}.s3-loop{width:260px;margin:0 auto}.s3-loop ul{padding:0 40px}.s3-once li small,.s3-pt small{display:none}.s3-on{grid-template-columns:auto minmax(0,1fr)}.s3-on>b{grid-row:auto;grid-column:1/-1}.s3-sup .s3-tag{display:none}.s3-foot{display:none}.s3-steps button span{font-size:11.5px;white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere}}@media(max-width:860px){.s3-bp{padding:12px}.s3-bp{padding:12px 10px;width:auto;margin-left:0}.s3-g{column-gap:10px}.s3-lb{padding-top:8px}.s3-cd,.s3-tc span{font-size:11.5px;padding:5px 7px}.s3-jr span{font-size:12px}.s3-xi::before,.s3-xo::after{display:none}.s3-ha::before{left:-10px;width:9px;background-size:contain}.s3-tm{padding-bottom:4px}}
 @media(prefers-reduced-motion:reduce){.s3-c1 *,.s3-c2 *,.s3-bp *{transition:none!important;animation:none!important}.s3-coin{display:none}}
 
 #s2-dtabs{padding-top:30px}
@@ -1485,7 +1474,7 @@ footer hr{border:0;border-top:1px solid rgba(255,255,255,.16);margin:28px 0}
 .s3-lb{padding-top:10px}
 .s3-vl{margin-top:20px}
 .s3-vl-full{margin-bottom:22px}
-@media(max-width:600px){.s3-bhd{position:static;grid-template-columns:1fr;margin:0;padding:0 0 6px}.s3-hd,.s3-hb{gap:4px}.s3-bar{font-size:11px;padding:5px 4px;flex-direction:column;gap:3px;min-height:0}}
+@media(max-width:860px){.s3-bhd{position:static;grid-template-columns:1fr;margin:0;padding:0 0 6px}.s3-hd,.s3-hb{gap:4px}.s3-bar{font-size:11px;padding:5px 4px;flex-direction:column;gap:3px;min-height:0}}
 
 .s3-g{column-gap:32px}
 .s3-dn{height:20px}
@@ -1500,8 +1489,8 @@ footer hr{border:0;border-top:1px solid rgba(255,255,255,.16);margin:28px 0}
 .s3-tc span{padding:8px 12px;font-size:13px}
 .s3-bp{padding-right:64px;padding-left:20px}
 .s3-lb{padding-right:18px}
-@media(max-width:600px){.s3-g{column-gap:12px}.s3-dn{height:14px}.s3-ha::before{left:-12px;width:11px;background-size:contain}.s3-cd,.s3-tc span{font-size:11.5px;padding:6px 7px}.s3-bp{padding-right:10px;padding-left:10px}}
-@media(max-width:600px){.s3-hd .s3-tm{white-space:nowrap;font-size:11px;justify-content:center}.s3-hd .s3-tm::before,.s3-hd .s3-tm::after{display:none}}
+@media(max-width:860px){.s3-g{column-gap:12px}.s3-dn{height:14px}.s3-ha::before{left:-12px;width:11px;background-size:contain}.s3-cd,.s3-tc span{font-size:11.5px;padding:6px 7px}.s3-bp{padding-right:10px;padding-left:10px}}
+@media(max-width:860px){.s3-hd .s3-tm{white-space:nowrap;font-size:11px;justify-content:center}.s3-hd .s3-tm::before,.s3-hd .s3-tm::after{display:none}}
 
 .s3-recap{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
 .s3-recap li{display:flex;align-items:baseline;gap:12px;font-size:17px;line-height:1.45;color:#123D35}
@@ -1511,7 +1500,7 @@ footer hr{border:0;border-top:1px solid rgba(255,255,255,.16);margin:28px 0}
 .s3-mini{margin:0}
 .s3-mini svg{display:block;width:100%;height:auto}
 .s3-mini figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:#2D3331}
-@media(max-width:600px){.s3-bp.s3-ph{padding:14px}.s3-act{flex-wrap:wrap}.s3-act .btn{margin-left:0;width:100%;justify-content:center}}
+@media(max-width:600px){.s3-act{flex-wrap:wrap}.s3-act .btn{margin-left:0;width:100%;justify-content:center}}@media(max-width:860px){.s3-bp.s3-ph{padding:14px}}
 .s3-bhd{transition:opacity .2s}.s3-bhd.s3-gone{opacity:0;pointer-events:none}
 
 .cells{position:relative;touch-action:none;cursor:grab}
@@ -1662,9 +1651,7 @@ footer hr{border:0;border-top:1px solid rgba(255,255,255,.16);margin:28px 0}
 .pg.dc{padding-bottom:160px}
 @media(max-width:600px){.pg.dc{padding-bottom:96px}}
 
-@media(max-width:760px){.skim .pone{grid-template-areas:none;gap:12px}
- .skim .pone>div,.skim .pone.go>div.on{grid-area:auto;opacity:1;transform:none}
- .skim .pone>div+div{padding-top:12px;border-top:1px solid rgba(176,74,90,.25)}}
+@media(max-width:1100px){.skim .pone{grid-template-areas:none;gap:12px}.skim .pone>div,.skim .pone.go>div.on{grid-area:auto;opacity:1;transform:none}.skim .pone>div+div{padding-top:12px;border-top:1px solid rgba(176,74,90,.25)}}
 @media(max-width:600px){.s1-qp .s1-met.s2-met{grid-template-columns:1fr}
  .s1-qp .s2-met .tt{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px}.s1-qp .s2-met .tt>.ic{transform:none}
  .s1-qp .s1-met>div{grid-row:auto;display:block}}
@@ -1750,6 +1737,8 @@ html.vw-lock{overscroll-behavior:none}
 </style>
 <link rel="stylesheet" href="../../shared/more.css">
 <link rel="stylesheet" href="../../shared/footer.css">
+<script>window.QRL=()=>innerWidth<=600?"Quick read · 10 min":"Quick read · about 10 min"</script>
+<link rel="stylesheet" href="bridge.css">
 </head>
 <body>
 
@@ -1765,28 +1754,19 @@ html.vw-lock{overscroll-behavior:none}
 <button class="btn backpill" id="backpill" aria-label="Back to where you were" title="Back to where you were"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg><span>Back to where you were</span></button>
 <a class="btn totop" id="totop" href="#process" aria-label="Back to the overview of the four phases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg><span>Overview</span></a>
 
-<header class="hero dark" id="top">
-  <div class="bg" role="img" aria-label="A Tata Tiago.EV pulling into a charging station"></div>
-  <div class="wrap main">
-    <div class="glass">
-      <div class="kick"><span>Capstone project · Service design</span>
-        <div class="pills"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg>Jun – Oct 2024</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg>4 months</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg>Individual</span></div></div>
-      <h1>Reimagining Tomorrow's <em>EV Charging</em></h1>
-      <p class="sub">An IoT-based service design strategy to enhance the charging experience of four-wheeler EV users in India</p>
-      <p class="meta">B.Des Humanising Technology, NMIMS School of Design · Mentors: Dr. Sudhir Bania, Dr. Guruprasad Rao</p>
-      <div class="ctas"><button class="btn qrbtn" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg><span>Quick read · about 10 min</span></button><a class="btn" href="https://youtu.be/hnGFHQw6FhE" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>Watch the film <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></div>
-    </div>
+<header class="hero day" id="top">
+  <div class="tx">
+    <h1>Reimagining Tomorrow’s <em>EV Charging</em></h1>
+    <p class="sub">An IoT-based service design strategy to enhance the charging experience of <span>four-wheeler</span> EV users in India</p>
+    <div class="ctas"><button class="btn qrbtn" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg><span>Quick read · about 10 min</span></button><a class="btn" href="https://youtu.be/hnGFHQw6FhE" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>Watch the film <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></div>
   </div>
-  <div class="wrap hbot">
-    <div class="tags"><span>Service Design</span><span>Systems Thinking</span><span>Interaction Design</span><span>Internet of Things</span></div>
-    <a class="btn ico cue" href="#glance" aria-label="Scroll to At a glance"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
-  </div>
+  <a class="btn ico cue" href="#glance" aria-label="Scroll to At a glance"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
 </header>
+<script src="bridge.js"></script>
 
 <section class="cover2 dark" id="glance">
   <div class="wrap">
     <span class="lbl">At a glance</span>
-    <p class="role">Solo capstone project (final-year major project and thesis), NMIMS School of Design · 4 months · guided by faculty mentors.</p>
     <div class="glance">
       <div class="rows">
         <div><h4>Problem</h4><p>EVs win in the city but lose trust on the highway: public chargers sit mostly idle, yet drivers can't rely on them for intercity journeys.</p></div>
@@ -1796,11 +1776,28 @@ html.vw-lock{overscroll-behavior:none}
       <div class="nums">
         <div><b data-count="56">56</b><span>interviews</span></div>
         <div><b data-count="2">2</b><span>surveys</span></div>
+        <div><b data-count="7">7</b><span>concepts explored</span></div>
         <div><b data-count="38">38</b><span>user testers</span></div>
         <div><b data-count="3">3</b><span>industry experts</span></div>
+        <div><b data-count="3">3</b><span>taps to charge</span></div>
       </div>
     </div>
 
+
+    <div class="ctx">
+      <span class="lbl">Context</span>
+      <div class="std">
+        <div class="rows">
+          <div><h4>Project</h4><p>Academic project<br>Final year capstone project and thesis<br>B.Des (Humanising Technology), NMIMS School of Design</p></div>
+          <div><h4>Skills</h4><p><i>Service Design</i>, <i>Systems Thinking</i>, <i>Interaction Design</i>, <i>Internet of Things</i></p></div>
+        </div>
+        <div class="rows">
+          <div><h4>Team</h4><p>Individual project</p></div>
+          <div><h4>Mentors</h4><p><a href="https://www.linkedin.com/in/sudhir-bania-b5090518" target="_blank" rel="noopener">Dr. Sudhir Bania</a><br><a href="https://www.linkedin.com/in/3drao" target="_blank" rel="noopener">Dr. Guruprasad Rao</a></p></div>
+          <div><h4>Duration</h4><p><i>4 months</i><br><i>Jun – Oct 2024</i></p></div>
+        </div>
+      </div>
+    </div>
 
     <div class="proc" id="process">
       <span class="lbl">Process · 4 months</span>
@@ -2010,6 +2007,7 @@ html.vw-lock{overscroll-behavior:none}
   </div></article>
 </main>
 
+<div class="gapc" data-gap="0" aria-hidden="true"></div>
 <section id="define" data-phase="1">
   <div class="phase-band"><div class="wrap"><b>02 Define</b><span>Who the service is for, and the question it answers</span><ol class="ptrack" aria-label="Pages in Define"><li><button data-pg="stakeholders"><i><u></u></i>The stakeholders</button></li><li><button data-pg="brief"><i><u></u></i>The brief</button></li></ol></div></div>
 
@@ -2108,6 +2106,7 @@ html.vw-lock{overscroll-behavior:none}
   </div></article>
 </section>
 
+<div class="gapc" data-gap="1" aria-hidden="true"></div>
 <section id="develop" data-phase="2">
   <div class="phase-band"><div class="wrap"><b>03 Develop</b><span>Where the ideas met drivers</span><ol class="ptrack" aria-label="Pages in Develop"><li><button data-pg="dv-concepts"><i><u></u></i>The concepts</button></li><li><button data-pg="dv-testing"><i><u></u></i>What testing changed</button></li><li><button data-pg="eco"><i><u></u></i>Why start with Tata</button></li></ol></div></div>
 
@@ -2228,6 +2227,7 @@ html.vw-lock{overscroll-behavior:none}
 
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Photo"><button class="btn ico" id="lbxx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button><figure><img id="lbximg" alt=""><figcaption id="lbxcap"></figcaption></figure></div>
 
+<div class="gapc" data-gap="2" aria-hidden="true"></div>
 <section id="deliver" data-phase="3">
   <div class="phase-band"><div class="wrap"><b>04 Deliver</b><span>The service, and the system behind it</span><ol class="ptrack dtk" aria-label="Pages in Deliver"><li><button data-pg="da-service"><i><u></u></i><em>The service</em></button></li><li><button data-pg="s1-journey"><i><u></u></i><em>What changes</em></button></li><li><button data-pg="s2-system"><i><u></u></i><em>How it works</em></button></li><li><button data-pg="s3-money"><i><u></u></i><em>Business model</em></button></li><li><button data-pg="s3-blueprint"><i><u></u></i><em>Blueprint</em></button></li><li><button data-pg="b-gains"><i><u></u></i><em>Who gains</em></button></li></ol></div></div>
 
@@ -2323,7 +2323,7 @@ html.vw-lock{overscroll-behavior:none}
       <p class="dq">Is it really this easy?</p>
       <p class="mline"><b>Methods:</b> usability testing · concept validation matrix</p>
       <h3>Simpler and faster, tested with 38 users</h3>
-      <p class="lead">The redesigned service, tested end to end with drivers on high-fidelity prototypes.</p>
+      <p class="lead">The redesigned service, tested end to end with users on high-fidelity prototypes.</p>
       <div class="s1-rounds rv"><div><b>8</b><span>four-wheeler EV drivers</span><small>Concept testing · shaped the design</small></div><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></i><div><b>30+</b><span>users</span><small>Usability testing · high-fidelity</small></div></div>
     </div>
     <div class="sec key" id="s1-find">
@@ -2687,7 +2687,7 @@ addEventListener('scroll',()=>{if(backY!==null&&!jumping&&Math.abs(scrollY-landY
 const PH=[
  {n:'Discover',w:11.98,c:'#057E68',t:'#fff',id:'discover',m:['Literature, market and policy scan','56 interviews','2 surveys','3 field observations','Affinity mapping','Primary persona','Journey mapping','Benchmarking']},
  {n:'Define',w:11.98,c:'#0E9479',t:'#fff',id:'define',m:['Stakeholder personas','Gap–value analysis','Defining scope']},
- {n:'Develop',w:51.24,c:'#1CAA90',t:'#0D1714',id:'develop',m:['Ideation','Concept building','Feasibility–impact matrix','Lo-fi prototyping','Interface studies','Mid-fi prototyping','Formative user testing','Ecosystem mapping']},
+ {n:'Develop',w:51.24,c:'#1CAA90',t:'#0D1714',id:'develop',m:['Ideation','Concept building','Concept validation matrix','Lo-fi prototyping','Interface studies','Mid-fi prototyping','Formative user testing','Ecosystem mapping']},
  {n:'Deliver',w:24.79,c:'#5CC6AF',t:'#0D1714',id:'deliver',m:['High-fi prototypes','Narrative video','Usability testing','System architecture','Expert validation','Business model','Service blueprint']}];
 const live=id=>!!document.getElementById(id);
 
@@ -2990,7 +2990,7 @@ function setQR(on,anchor){
  /* round trip: switching back without scrolling returns to the exact earlier spot, stages as they were */
  if(!anchor&&rt&&rt.on===on&&Math.abs(scrollY-rt.after)<4){const back=rt;rt=null;
   document.body.classList.toggle('qr',on);SECS.forEach(x=>x.classList.toggle('skim',on));[fab,...document.querySelectorAll('.qrbtn')].forEach(b=>setLabel(b,on));
-  const qb=document.querySelector('.qrbtn span');if(qb&&!on)qb.textContent='Quick read · about 10 min';
+  const qb=document.querySelector('.qrbtn span');if(qb&&!on)qb.textContent=QRL();
   if(geom){stop();if(on){J.step=6;J.L=geom.cum.at(-1);paint(J.L);stepUI(6)}}
   back.gates.forEach(id=>{const g=document.getElementById(id);if(g&&!g.classList.contains('open')&&g._open)g._open(true)});
   const go=()=>scrollTo({top:back.y,behavior:'instant'});go();syncFab();onScroll();dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{go();requestAnimationFrame(go)});
@@ -3004,7 +3004,7 @@ function setQR(on,anchor){
   const blk=top?.closest('.qbh-it,.da-mo,.sec,.pg');if(blk&&!earlier.includes(blk))earlier.push(blk);if(band&&!earlier.includes(band))earlier.push(band)}
  document.body.classList.toggle('qr',on);SECS.forEach(x=>x.classList.toggle('skim',on));
  [fab,...document.querySelectorAll('.qrbtn')].forEach(b=>setLabel(b,on));
- const qb=document.querySelector('.qrbtn span');if(qb&&!on)qb.textContent='Quick read · about 10 min';
+ const qb=document.querySelector('.qrbtn span');if(qb&&!on)qb.textContent=QRL();
  if(geom){stop();if(on){J.step=6;J.L=geom.cum.at(-1);paint(J.L);stepUI(6)}}
  /* where to land */
  let land=null,y=y0,mark=false;
@@ -3036,7 +3036,7 @@ document.querySelectorAll('.peek .btn').forEach(b=>b.addEventListener('click',()
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();jumpTo(t)});
 const toTop=()=>scrollTo(0,0);
 if(location.hash){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}}
-toTop();addEventListener('pageshow',toTop);addEventListener('beforeunload',toTop);addEventListener('load',()=>setTimeout(toTop,0));
+toTop();addEventListener('pageshow',toTop);addEventListener('load',()=>setTimeout(toTop,0));
 
 /* ===== Deliver · stage 1 journey ===== */
 (function(){
@@ -3465,7 +3465,7 @@ const B=[
    {f:['Drives away'],v:'stub'}],
   si:[['Troubleshooting steps on CS posters and in a glove-box manual','Build once'],['Standardization for rapid, seamless scaling']],
   sp:[['Tata Power partnerships with hotels and restaurants for waiting time'],['Croma: retail and entertainment zones at charging stations'],['Government subsidies for the charging ecosystem','Funding']]}];
-const UNIT=360,LW=132,GAP=22,mq=matchMedia('(max-width:600px)');
+const UNIT=360,LW=132,GAP=22,mq=matchMedia('(max-width:860px)');
 let cur=0,tm=[],inView=false,played=false;
 const tag=t=>t?`<em class="s3-tag s3-tag-${t==='Run'?'run':t==='Funding'?'fund':'once'}">${t}</em>`:'';
 window.s3Raw={B,LW,tag,I:n=>svgI(n)};window.s3Mini=()=>mini();

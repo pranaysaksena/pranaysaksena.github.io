@@ -7,7 +7,7 @@
 (function () {
   const REST = 600, PAUSE = 180, GAP = 200, SEEN = .6;
   // how long each drawing needs, in ms
-  const LONG = {ev: 2600, bb: 1400, sah: 2800, adx: 1400, stones: 2900, vessels: 3200, hum: 3000, boat: 4200, voice: 1900, streak: 2700, gift: 2200, climb: 2600, calm: 2300, trace: 2600};
+  const LONG = {ev: 2600, bb: 1400, sah: 2800, adx: 3900, stones: 2900, vessels: 3200, hum: 3000, boat: 4200, voice: 1900, streak: 2700, gift: 2200, climb: 2600, calm: 2300, trace: 2600};
   window.PS.stage = (page, list, top) => {
     const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, key = 'ps-seen-' + page;
     const items = list.map(i => ({...i, state: 'new'}));
